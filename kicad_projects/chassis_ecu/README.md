@@ -70,7 +70,10 @@ Expansion header J10 (DNP): I2C, 3 raw ADC1, 2 GPIO.
 J20 key notch), 4 layers, J20 centred on the top edge, ESP32 antenna flush with the bottom edge
 (copper keep-out under it), case holes, first-pass block placement (tall parts in the top third).
 The script refuses to overwrite an existing board (`--force` discards it). From here: edit in KiCad,
-"Update PCB from Schematic" after schematic changes. Expected DRC items: U2 courtyard (on-board
+"Update PCB from Schematic" after schematic changes.
+Net classes (kicad_pro): Motor = PAWL_12V, MOT_OUT (3 mm min; route as zones on 2-3 layers with
+via stitching - 20 A stall); Power = VIN_12V, VIN_F, +12V_LOGIC, +3V3, BUCK_SW, GND (0.5 mm,
+0.8/0.4 vias); Default 0.2 mm for signals. Expected DRC items: U2 courtyard (on-board
 antenna keep-out, not used here) and the paired case holes H1/H2, H3/H4 overlap.
 
 ## Parts / BOM
