@@ -4282,6 +4282,7 @@
 		(property "Value" "220uF 50V"
 			(at 0 6.2 0)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "550b5ac8-1af5-41dd-b9d7-0a9804feefb0")
 			(effects
 				(font
@@ -14084,6 +14085,7 @@
 		(property "Value" "BAT54S"
 			(at 0 2.4 0)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "8c75d115-a550-4d3d-976e-391f3a622f52")
 			(effects
 				(font
@@ -14492,6 +14494,7 @@
 		(property "Value" "10k"
 			(at 0 1.43 0)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "dec701be-1bfd-4aac-a978-a7d327de8523")
 			(effects
 				(font
@@ -15172,6 +15175,7 @@
 		(property "Value" "10k"
 			(at 0 1.43 0)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "d73ffe11-98ca-4cb6-8318-9bff9f79e33a")
 			(effects
 				(font
