@@ -1340,38 +1340,6 @@
         "pinId": "pin_1776773190555_xvz7nm3ir"
       }
     },
-    "cond_1776773399864_7jd2k12c8": {
-      "color": "yellow",
-      "endEndpoint": {
-        "nodeId": "comp_1776773190555_vrsh6dcrd",
-        "pinId": "pin_1776773190555_ahgk5tm2z"
-      },
-      "id": "cond_1776773399864_7jd2k12c8",
-      "linkPath": [
-        "link_1776773296102_iyxwh4odh"
-      ],
-      "netName": "NET_mo8l09iw",
-      "startEndpoint": {
-        "nodeId": "comp_1776256807046_xmjg1kvzi",
-        "pinId": "pin-5b31047e"
-      }
-    },
-    "cond_1776773405302_hai2pz7r7": {
-      "color": "green",
-      "endEndpoint": {
-        "nodeId": "comp_1776773190555_vrsh6dcrd",
-        "pinId": "pin_1776773190555_z5ez83xub"
-      },
-      "id": "cond_1776773405302_hai2pz7r7",
-      "linkPath": [
-        "link_1776773296102_iyxwh4odh"
-      ],
-      "netName": "NET_mo8l0dpy",
-      "startEndpoint": {
-        "nodeId": "comp_1776256807046_xmjg1kvzi",
-        "pinId": "pin-a798a9e4"
-      }
-    },
     "cond_1776773452776_gkxr73vwf": {
       "color": "black",
       "endEndpoint": {
@@ -5360,23 +5328,6 @@
         "pinId": "pb1_4"
       }
     },
-    "cond_1791807146662_sq5a1h3ay": {
-      "color": "black",
-      "endEndpoint": {
-        "nodeId": "comp_1790101984834_u8xomqp23",
-        "pinId": "pin_gndstud_1"
-      },
-      "gauge": "16 AWG",
-      "id": "cond_1791807146662_sq5a1h3ay",
-      "linkPath": [
-        "link_1791807146660_z771px5it"
-      ],
-      "netName": "NET_mig_mww4zqi7_2",
-      "startEndpoint": {
-        "nodeId": "comp_1791807146656_50yf5bf9n",
-        "pinId": "pin_1791807146658_vk77p8lr7"
-      }
-    },
     "cond_1791920000001_qw3rt5y8k": {
       "color": "white",
       "endEndpoint": {
@@ -5477,23 +5428,6 @@
       "startEndpoint": {
         "nodeId": "comp_1791950000001_cc12vin",
         "pinId": "p_cc12vin"
-      }
-    },
-    "cond_1791950000013_wo": {
-      "color": "red",
-      "endEndpoint": {
-        "nodeId": "comp_1791940000001_ccblk",
-        "pinId": "p_ccblk_12b"
-      },
-      "gauge": "16AWG",
-      "id": "cond_1791950000013_wo",
-      "linkPath": [
-        "link_1791950000012_wo"
-      ],
-      "netName": "NET_mig_mww4zqi7_u",
-      "startEndpoint": {
-        "nodeId": "comp_1791950000002_cc12vout",
-        "pinId": "p_cc12vout"
       }
     },
     "cond_1791960000003_g": {
@@ -5917,276 +5851,199 @@
         "pinId": "pin-5de7a023"
       }
     },
-    "cond_1793970468469_vviwrhaz1": {
-      "color": "yellow",
-      "endEndpoint": {
-        "nodeId": "comp_1793970468418_fuwxytntm",
-        "pinId": "pin_1793970468421_zut76i6bj"
-      },
-      "id": "cond_1793970468469_vviwrhaz1",
-      "linkPath": [
-        "link_1793970468468_cmu7nbnpx"
-      ],
-      "netName": "NET_mig_mww4zqi7_j",
-      "startEndpoint": {
-        "nodeId": "comp_1793970468400_hy27rkwvl",
-        "pinId": "pin_1793970468402_6yydx3297"
-      }
-    },
-    "cond_1793970468470_abt6ph4ca": {
-      "color": "green",
-      "endEndpoint": {
-        "nodeId": "comp_1793970468418_fuwxytntm",
-        "pinId": "pin_1793970468422_ex7kctxq5"
-      },
-      "id": "cond_1793970468470_abt6ph4ca",
-      "linkPath": [
-        "link_1793970468468_cmu7nbnpx"
-      ],
-      "netName": "NET_mig_mww4zqi7_q",
-      "startEndpoint": {
-        "nodeId": "comp_1793970468400_hy27rkwvl",
-        "pinId": "pin_1793970468403_nb90cd7l8"
-      }
-    },
-    "cond_1793970468472_skos4018b": {
+    "cond_1796044600002_8xtnozptw": {
       "color": "white",
       "endEndpoint": {
-        "nodeId": "comp_1793970468428_zqh1e2pc1",
-        "pinId": "pin_1793970468430_ufr30h304"
-      },
-      "id": "cond_1793970468472_skos4018b",
-      "linkPath": [
-        "link_1793970468471_bormogswp"
-      ],
-      "netName": "NET_mig_mww4zqi7_k",
-      "startEndpoint": {
-        "nodeId": "comp_1793970468418_fuwxytntm",
-        "pinId": "pin_1793970468421_zut76i6bj"
-      }
-    },
-    "cond_1793970468473_jp46xrtjq": {
-      "color": "green",
-      "endEndpoint": {
-        "nodeId": "comp_1793970468428_zqh1e2pc1",
-        "pinId": "pin_1793970468431_x3gf2a0qt"
-      },
-      "id": "cond_1793970468473_jp46xrtjq",
-      "linkPath": [
-        "link_1793970468471_bormogswp"
-      ],
-      "netName": "NET_mig_mww4zqi7_r",
-      "startEndpoint": {
-        "nodeId": "comp_1793970468418_fuwxytntm",
-        "pinId": "pin_1793970468422_ex7kctxq5"
-      }
-    },
-    "cond_1793970468477_axbqyhqs4": {
-      "color": "brown",
-      "endEndpoint": {
-        "nodeId": "comp_1793970468428_zqh1e2pc1",
-        "pinId": "pin_1793970468432_wc4n77u8e"
-      },
-      "id": "cond_1793970468477_axbqyhqs4",
-      "linkPath": [
-        "link_1793970468476_xvlzntnmt"
-      ],
-      "netName": "NET_mig_mww4zqi7_14",
-      "startEndpoint": {
-        "nodeId": "comp_1793970468400_hy27rkwvl",
-        "pinId": "pin_1793970468407_nw9h3ls78"
-      }
-    },
-    "cond_1793970468478_ef0du78rb": {
-      "color": "white",
-      "endEndpoint": {
-        "nodeId": "comp_1793970468428_zqh1e2pc1",
-        "pinId": "pin_1793970468433_vszlehn7c"
-      },
-      "id": "cond_1793970468478_ef0du78rb",
-      "linkPath": [
-        "link_1793970468476_xvlzntnmt"
-      ],
-      "netName": "REAR_HVNEG_WELD",
-      "startEndpoint": {
-        "nodeId": "comp_1793970468400_hy27rkwvl",
-        "pinId": "pin_1793970468409_5hac2ra3a"
-      }
-    },
-    "cond_1793970468479_7t90q0jzn": {
-      "color": "black",
-      "endEndpoint": {
-        "nodeId": "comp_1793970468428_zqh1e2pc1",
-        "pinId": "pin_1793970468429_1w6amnnu5"
-      },
-      "id": "cond_1793970468479_7t90q0jzn",
-      "linkPath": [
-        "link_1793970468476_xvlzntnmt"
-      ],
-      "netName": "NET_mig_mww4zqi7_10",
-      "startEndpoint": {
-        "nodeId": "comp_1793970468400_hy27rkwvl",
-        "pinId": "pin_1793970468401_s5e9ufhcb"
-      }
-    },
-    "cond_1793970468480_vm33e7zc5": {
-      "color": "red",
-      "endEndpoint": {
-        "nodeId": "comp_1793970468428_zqh1e2pc1",
-        "pinId": "pin_1793970468434_4ojzttubz"
-      },
-      "id": "cond_1793970468480_vm33e7zc5",
-      "linkPath": [
-        "link_1793970468476_xvlzntnmt"
-      ],
-      "netName": "NET_mig_mww4zqi7_12",
-      "startEndpoint": {
-        "nodeId": "comp_1793970468400_hy27rkwvl",
-        "pinId": "pin_1793970468412_b76y0up2w"
-      }
-    },
-    "cond_1793970468482_gxwspjxzi": {
-      "color": "black",
-      "endEndpoint": {
-        "nodeId": "comp_1793970468446_9mhncq272",
-        "pinId": "pin_1793970468447_9547hyf2t"
-      },
-      "id": "cond_1793970468482_gxwspjxzi",
-      "linkPath": [
-        "link_1793970468481_xfevd750d"
-      ],
-      "netName": "NET_mig_mww4zqi7_11",
-      "startEndpoint": {
-        "nodeId": "comp_1793970468437_6t5kn7oll",
-        "pinId": "pin_1793970468438_z6gu8cdih"
-      }
-    },
-    "cond_1793970468483_htkms72xq": {
-      "color": "white",
-      "endEndpoint": {
-        "nodeId": "comp_1793970468446_9mhncq272",
-        "pinId": "pin_1793970468450_3ve8c6abn"
-      },
-      "id": "cond_1793970468483_htkms72xq",
-      "linkPath": [
-        "link_1793970468481_xfevd750d"
-      ],
-      "netName": "NET_mig_mww4zqi7_l",
-      "startEndpoint": {
-        "nodeId": "comp_1793970468437_6t5kn7oll",
-        "pinId": "pin_1793970468439_w042rxbr0"
-      }
-    },
-    "cond_1793970468484_y4tz8f5xm": {
-      "color": "green",
-      "endEndpoint": {
-        "nodeId": "comp_1793970468446_9mhncq272",
-        "pinId": "pin_1793970468451_ub9x40wlr"
-      },
-      "id": "cond_1793970468484_y4tz8f5xm",
-      "linkPath": [
-        "link_1793970468481_xfevd750d"
-      ],
-      "netName": "NET_mig_mww4zqi7_s",
-      "startEndpoint": {
         "nodeId": "comp_1793970468437_6t5kn7oll",
         "pinId": "pin_1793970468440_86f2u07xv"
+      },
+      "id": "cond_1796044600002_8xtnozptw",
+      "linkPath": [
+        "link_1796044600001_d8f040kmz"
+      ],
+      "netName": "CAN3_H_TO_MID",
+      "startEndpoint": {
+        "nodeId": "comp_1776773190555_vrsh6dcrd",
+        "pinId": "pin_1776773190555_a6wa2b45a"
       }
     },
-    "cond_1793970468485_43dhedtp8": {
-      "color": "brown",
+    "cond_1796044600003_wbizu4bis": {
+      "color": "green",
       "endEndpoint": {
-        "nodeId": "comp_1793970468446_9mhncq272",
-        "pinId": "pin_1793970468453_psvyf2x51"
-      },
-      "id": "cond_1793970468485_43dhedtp8",
-      "linkPath": [
-        "link_1793970468481_xfevd750d"
-      ],
-      "netName": "NET_mig_mww4zqi7_15",
-      "startEndpoint": {
         "nodeId": "comp_1793970468437_6t5kn7oll",
         "pinId": "pin_1793970468441_uslf7h1bt"
-      }
-    },
-    "cond_1793970468486_43g4964j1": {
-      "color": "white",
-      "endEndpoint": {
-        "nodeId": "comp_1793970468446_9mhncq272",
-        "pinId": "pin_1793970468455_fbqxl2gwj"
       },
-      "id": "cond_1793970468486_43g4964j1",
+      "id": "cond_1796044600003_wbizu4bis",
       "linkPath": [
-        "link_1793970468481_xfevd750d"
+        "link_1796044600001_d8f040kmz"
       ],
-      "netName": "NET_mig_mww4zqi7_16",
+      "netName": "CAN3_L_TO_MID",
       "startEndpoint": {
-        "nodeId": "comp_1793970468437_6t5kn7oll",
-        "pinId": "pin_1793970468442_anyh56muf"
+        "nodeId": "comp_1776773190555_vrsh6dcrd",
+        "pinId": "pin_1776773190555_2umngk52s"
       }
     },
-    "cond_1793970468487_1hp0rb3m6": {
+    "cond_1796044600005_nhq4htpke": {
       "color": "red",
       "endEndpoint": {
-        "nodeId": "comp_1793970468446_9mhncq272",
-        "pinId": "pin_1793970468458_1htvzt1g3"
+        "nodeId": "comp_1793970468437_6t5kn7oll",
+        "pinId": "pin_1793970468439_w042rxbr0"
       },
-      "id": "cond_1793970468487_1hp0rb3m6",
+      "id": "cond_1796044600005_nhq4htpke",
       "linkPath": [
-        "link_1793970468481_xfevd750d"
+        "link_1796044600004_0h1ol3d7l"
       ],
-      "netName": "NET_mig_mww4zqi7_13",
+      "netName": "CSC_5V_MID",
+      "startEndpoint": {
+        "nodeId": "comp_1776256591026_eu93mxvwr",
+        "pinId": "pin-5ab1f57f"
+      }
+    },
+    "cond_1796044600006_zoqvd36j3": {
+      "color": "black",
+      "endEndpoint": {
+        "nodeId": "comp_1793970468437_6t5kn7oll",
+        "pinId": "pin_1793970468438_z6gu8cdih"
+      },
+      "id": "cond_1796044600006_zoqvd36j3",
+      "linkPath": [
+        "link_1796044600004_0h1ol3d7l"
+      ],
+      "netName": "CSC_GND_MID",
+      "startEndpoint": {
+        "nodeId": "comp_1776256591026_eu93mxvwr",
+        "pinId": "pin-0503db8d"
+      }
+    },
+    "cond_1796044600008_eiurgj920": {
+      "color": "white",
+      "endEndpoint": {
+        "nodeId": "comp_1776256807046_xmjg1kvzi",
+        "pinId": "pin-5b31047e"
+      },
+      "id": "cond_1796044600008_eiurgj920",
+      "linkPath": [
+        "link_1796044600007_zkjdoqrrt"
+      ],
+      "netName": "CAN3_H_FROM_MID",
       "startEndpoint": {
         "nodeId": "comp_1793970468437_6t5kn7oll",
         "pinId": "pin_1793970468443_ypvtiik2j"
       }
     },
-    "cond_1795952739564_e0yjylo6i": {
-      "color": "red",
+    "cond_1796044600009_mpzuxbzhl": {
+      "color": "green",
       "endEndpoint": {
-        "nodeId": "comp_1776258564221_0egcakkiz",
-        "pinId": "pin_1776258564221_mpmqvgwhl"
+        "nodeId": "comp_1776256807046_xmjg1kvzi",
+        "pinId": "pin-a798a9e4"
       },
-      "id": "cond_1795952739564_e0yjylo6i",
+      "id": "cond_1796044600009_mpzuxbzhl",
       "linkPath": [
-        "link_1795952739562_q7kxs6hi7"
+        "link_1796044600007_zkjdoqrrt"
       ],
-      "netName": "CSC_5V_FM",
+      "netName": "CAN3_L_FROM_MID",
       "startEndpoint": {
-        "nodeId": "comp_1776258586725_fo2lyivey",
-        "pinId": "pin_1776258586726_3da2ccaid"
+        "nodeId": "comp_1793970468437_6t5kn7oll",
+        "pinId": "pin_1793970468442_anyh56muf"
       }
     },
-    "cond_1795952739567_2vvzve5e3": {
-      "color": "red",
-      "endEndpoint": {
-        "nodeId": "comp_1793970468418_fuwxytntm",
-        "pinId": "pin_1793970468420_6penp27rd"
-      },
-      "id": "cond_1795952739567_2vvzve5e3",
-      "linkPath": [
-        "link_1793970468468_cmu7nbnpx"
-      ],
-      "netName": "BMS_M_5V",
-      "startEndpoint": {
-        "nodeId": "comp_1793970468400_hy27rkwvl",
-        "pinId": "pin_1793970468404_y5z5mflne"
-      }
-    },
-    "cond_1795952739569_5roc7gbsy": {
-      "color": "black",
+    "cond_1796044600011_zqxa9uvjr": {
+      "color": "white",
       "endEndpoint": {
         "nodeId": "comp_1793970468418_fuwxytntm",
         "pinId": "pin_1793970468419_2yr1ylcu9"
       },
-      "id": "cond_1795952739569_5roc7gbsy",
+      "id": "cond_1796044600011_zqxa9uvjr",
       "linkPath": [
-        "link_1793970468468_cmu7nbnpx"
+        "link_1796044600010_t8oxh7ity"
       ],
-      "netName": "BMS_M_GND",
+      "netName": "CSC_GND_MID",
       "startEndpoint": {
-        "nodeId": "comp_1793970468400_hy27rkwvl",
-        "pinId": "pin_1793970468401_s5e9ufhcb"
+        "nodeId": "comp_1793970468428_zqh1e2pc1",
+        "pinId": "pin_1793970468429_1w6amnnu5"
+      },
+      "stripe": "blue"
+    },
+    "cond_1796044600012_xoeh5hszh": {
+      "color": "blue",
+      "endEndpoint": {
+        "nodeId": "comp_1793970468418_fuwxytntm",
+        "pinId": "pin_1793970468420_6penp27rd"
+      },
+      "id": "cond_1796044600012_xoeh5hszh",
+      "linkPath": [
+        "link_1796044600010_t8oxh7ity"
+      ],
+      "netName": "CSC_5V_MID",
+      "startEndpoint": {
+        "nodeId": "comp_1793970468428_zqh1e2pc1",
+        "pinId": "pin_1793970468430_ufr30h304"
+      }
+    },
+    "cond_1796044600013_3r8hpnjpp": {
+      "color": "green",
+      "endEndpoint": {
+        "nodeId": "comp_1793970468418_fuwxytntm",
+        "pinId": "pin_1793970468421_zut76i6bj"
+      },
+      "id": "cond_1796044600013_3r8hpnjpp",
+      "linkPath": [
+        "link_1796044600010_t8oxh7ity"
+      ],
+      "netName": "CAN3_H_TO_MID",
+      "startEndpoint": {
+        "nodeId": "comp_1793970468428_zqh1e2pc1",
+        "pinId": "pin_1793970468431_x3gf2a0qt"
+      }
+    },
+    "cond_1796044600014_o5lc1pa10": {
+      "color": "white",
+      "endEndpoint": {
+        "nodeId": "comp_1793970468418_fuwxytntm",
+        "pinId": "pin_1793970468422_ex7kctxq5"
+      },
+      "id": "cond_1796044600014_o5lc1pa10",
+      "linkPath": [
+        "link_1796044600010_t8oxh7ity"
+      ],
+      "netName": "CAN3_L_TO_MID",
+      "startEndpoint": {
+        "nodeId": "comp_1793970468428_zqh1e2pc1",
+        "pinId": "pin_1793970468432_wc4n77u8e"
+      },
+      "stripe": "green"
+    },
+    "cond_1796044600015_x3j4n49tp": {
+      "color": "white",
+      "endEndpoint": {
+        "nodeId": "comp_1793970468418_fuwxytntm",
+        "pinId": "pin_1796044500002_cnloout02"
+      },
+      "id": "cond_1796044600015_x3j4n49tp",
+      "linkPath": [
+        "link_1796044600010_t8oxh7ity"
+      ],
+      "netName": "CAN3_L_FROM_MID",
+      "startEndpoint": {
+        "nodeId": "comp_1793970468428_zqh1e2pc1",
+        "pinId": "pin_1793970468433_vszlehn7c"
+      },
+      "stripe": "orange"
+    },
+    "cond_1796044600016_0zscmyao6": {
+      "color": "orange",
+      "endEndpoint": {
+        "nodeId": "comp_1793970468418_fuwxytntm",
+        "pinId": "pin_1796044500001_cnhiout01"
+      },
+      "id": "cond_1796044600016_0zscmyao6",
+      "linkPath": [
+        "link_1796044600010_t8oxh7ity"
+      ],
+      "netName": "CAN3_H_FROM_MID",
+      "startEndpoint": {
+        "nodeId": "comp_1793970468428_zqh1e2pc1",
+        "pinId": "pin_1793970468434_4ojzttubz"
       }
     }
   },
@@ -7857,6 +7714,18 @@
     "link_1795952739562_q7kxs6hi7": [
       "page_1775134636644_papirvaa4"
     ],
+    "link_1796044600001_d8f040kmz": [
+      "page_1775134636644_papirvaa4"
+    ],
+    "link_1796044600004_0h1ol3d7l": [
+      "page_1775134636644_papirvaa4"
+    ],
+    "link_1796044600007_zkjdoqrrt": [
+      "page_1775134636644_papirvaa4"
+    ],
+    "link_1796044600010_t8oxh7ity": [
+      "page_1775134636644_papirvaa4"
+    ],
     "undefined": [
       "page_1774975610452_xv22udce3"
     ]
@@ -8092,11 +7961,6 @@
       "id": "link_1776773247022_inh4xpntt",
       "sourceNodeId": "comp_1776773190555_vrsh6dcrd",
       "targetNodeId": "comp_1776256591026_eu93mxvwr"
-    },
-    "link_1776773296102_iyxwh4odh": {
-      "id": "link_1776773296102_iyxwh4odh",
-      "sourceNodeId": "comp_1776773190555_vrsh6dcrd",
-      "targetNodeId": "comp_1776256807046_xmjg1kvzi"
     },
     "link_1776773452776_t33bci71f": {
       "id": "link_1776773452776_t33bci71f",
@@ -8803,11 +8667,6 @@
       "sourceNodeId": "comp_1791160000004_dtb1",
       "targetNodeId": "comp_1791160000006_r1b"
     },
-    "link_1791807146660_z771px5it": {
-      "id": "link_1791807146660_z771px5it",
-      "sourceNodeId": "comp_1791807146656_50yf5bf9n",
-      "targetNodeId": "comp_1790101984834_u8xomqp23"
-    },
     "link_1791930000003_fchgtlnk1": {
       "id": "link_1791930000003_fchgtlnk1",
       "sourceNodeId": "comp_1791930000001_fchgthmr1",
@@ -8836,11 +8695,6 @@
     "link_1791950000010_wi": {
       "id": "link_1791950000010_wi",
       "sourceNodeId": "comp_1791950000001_cc12vin",
-      "targetNodeId": "comp_1791940000001_ccblk"
-    },
-    "link_1791950000012_wo": {
-      "id": "link_1791950000012_wo",
-      "sourceNodeId": "comp_1791950000002_cc12vout",
       "targetNodeId": "comp_1791940000001_ccblk"
     },
     "link_1791960000002_g": {
@@ -8948,30 +8802,25 @@
       "sourceNodeId": "comp_1776864166858_3jd56h2lw",
       "targetNodeId": "comp_1776688804488_yzbg2he0h"
     },
-    "link_1793970468468_cmu7nbnpx": {
-      "id": "link_1793970468468_cmu7nbnpx",
-      "sourceNodeId": "comp_1793970468400_hy27rkwvl",
-      "targetNodeId": "comp_1793970468418_fuwxytntm"
+    "link_1796044600001_d8f040kmz": {
+      "id": "link_1796044600001_d8f040kmz",
+      "sourceNodeId": "comp_1776773190555_vrsh6dcrd",
+      "targetNodeId": "comp_1793970468437_6t5kn7oll"
     },
-    "link_1793970468471_bormogswp": {
-      "id": "link_1793970468471_bormogswp",
-      "sourceNodeId": "comp_1793970468418_fuwxytntm",
-      "targetNodeId": "comp_1793970468428_zqh1e2pc1"
+    "link_1796044600004_0h1ol3d7l": {
+      "id": "link_1796044600004_0h1ol3d7l",
+      "sourceNodeId": "comp_1776256591026_eu93mxvwr",
+      "targetNodeId": "comp_1793970468437_6t5kn7oll"
     },
-    "link_1793970468476_xvlzntnmt": {
-      "id": "link_1793970468476_xvlzntnmt",
-      "sourceNodeId": "comp_1793970468400_hy27rkwvl",
-      "targetNodeId": "comp_1793970468428_zqh1e2pc1"
-    },
-    "link_1793970468481_xfevd750d": {
-      "id": "link_1793970468481_xfevd750d",
+    "link_1796044600007_zkjdoqrrt": {
+      "id": "link_1796044600007_zkjdoqrrt",
       "sourceNodeId": "comp_1793970468437_6t5kn7oll",
-      "targetNodeId": "comp_1793970468446_9mhncq272"
+      "targetNodeId": "comp_1776256807046_xmjg1kvzi"
     },
-    "link_1795952739562_q7kxs6hi7": {
-      "id": "link_1795952739562_q7kxs6hi7",
-      "sourceNodeId": "comp_1776258586725_fo2lyivey",
-      "targetNodeId": "comp_1776258564221_0egcakkiz"
+    "link_1796044600010_t8oxh7ity": {
+      "id": "link_1796044600010_t8oxh7ity",
+      "sourceNodeId": "comp_1793970468428_zqh1e2pc1",
+      "targetNodeId": "comp_1793970468418_fuwxytntm"
     }
   },
   "mates": [
@@ -10916,18 +10765,6 @@
       ]
     },
     {
-      "connector1Id": "comp_1791805670996_lp8y6nvuw",
-      "connector2Id": "comp_1791807146656_50yf5bf9n",
-      "id": "mate_1791807277908_oedpuhqig",
-      "mateType": "inline",
-      "pinMappings": [
-        {
-          "pin1Id": "pin_1791805670998_1jnpxtay2",
-          "pin2Id": "pin_1791807146658_vk77p8lr7"
-        }
-      ]
-    },
-    {
       "connector1Id": "comp_1790258439964_u0fwexhym",
       "connector2Id": "comp_1790258439960_z20q9ukqv",
       "id": "mate_1791899180953_1v6zs7m6o",
@@ -10976,74 +10813,6 @@
       ]
     },
     {
-      "connector1Id": "comp_1791950000002_cc12vout",
-      "connector2Id": "comp_1791805670987_o9qhhr9ua",
-      "id": "mate_1791985419545_set6uudox",
-      "mateType": "inline",
-      "pinMappings": [
-        {
-          "pin1Id": "p_cc12vout",
-          "pin2Id": "pin_1791805670989_uwtvh05x2"
-        }
-      ]
-    },
-    {
-      "connector1Id": "comp_1793970468400_hy27rkwvl",
-      "connector2Id": "comp_1775134678017_n6ripfu9d",
-      "id": "mate_1793970538033_ywhswzzox",
-      "mateType": "inline",
-      "pinMappings": [
-        {
-          "pin1Id": "pin_1793970468401_s5e9ufhcb",
-          "pin2Id": "pin-ab49fbe4"
-        },
-        {
-          "pin1Id": "pin_1793970468402_6yydx3297",
-          "pin2Id": "pin-01ce749d"
-        },
-        {
-          "pin1Id": "pin_1793970468403_nb90cd7l8",
-          "pin2Id": "pin-8d4cd305"
-        },
-        {
-          "pin1Id": "pin_1793970468404_y5z5mflne",
-          "pin2Id": "pin-58361b7a"
-        },
-        {
-          "pin1Id": "pin_1793970468405_n7wmjd3f3",
-          "pin2Id": "pin-b1c55091"
-        },
-        {
-          "pin1Id": "pin_1793970468406_9qrej11q1",
-          "pin2Id": "pin-4b18d143"
-        },
-        {
-          "pin1Id": "pin_1793970468407_nw9h3ls78",
-          "pin2Id": "pin-26e275f7"
-        },
-        {
-          "pin1Id": "pin_1793970468408_u5aup20dc",
-          "pin2Id": "pin-1806e3e5"
-        },
-        {
-          "pin1Id": "pin_1793970468409_5hac2ra3a",
-          "pin2Id": "pin-9ac815f1"
-        },
-        {
-          "pin1Id": "pin_1793970468410_578uaen42",
-          "pin2Id": "pin-b4a968fc"
-        },
-        {
-          "pin1Id": "pin_1793970468411_mbq2xyzbj",
-          "pin2Id": "pin-c43a8b22"
-        },
-        {
-          "pin1Id": "pin_1793970468412_b76y0up2w",
-          "pin2Id": "pin-1e80217d"
-        }
-      ]
-    },
-    {
       "connector1Id": "comp_1793970468428_zqh1e2pc1",
       "connector2Id": "comp_1793970468437_6t5kn7oll",
       "id": "mate_1793970538033_pzkrm1z3z",
@@ -11085,57 +10854,57 @@
     },
     {
       "connector1Id": "comp_1776773190555_vrsh6dcrd",
-      "connector2Id": "comp_1793970468446_9mhncq272",
-      "id": "mate_1793970538033_23k1riy7x",
+      "connector2Id": "comp_1775134678017_n6ripfu9d",
+      "id": "mate_1796044449615_d3anbh3h0",
       "mateType": "inline",
       "pinMappings": [
         {
           "pin1Id": "pin_1776773190555_e4q3jrbus",
-          "pin2Id": "pin_1793970468447_9547hyf2t"
+          "pin2Id": "pin-ab49fbe4"
         },
         {
           "pin1Id": "pin_1776773190555_a6wa2b45a",
-          "pin2Id": "pin_1793970468448_job48rfny"
+          "pin2Id": "pin-01ce749d"
         },
         {
           "pin1Id": "pin_1776773190555_2umngk52s",
-          "pin2Id": "pin_1793970468449_151x67jgx"
+          "pin2Id": "pin-8d4cd305"
         },
         {
           "pin1Id": "pin_1776773190555_ahgk5tm2z",
-          "pin2Id": "pin_1793970468450_3ve8c6abn"
+          "pin2Id": "pin-58361b7a"
         },
         {
           "pin1Id": "pin_1776773190555_z5ez83xub",
-          "pin2Id": "pin_1793970468451_ub9x40wlr"
+          "pin2Id": "pin-b1c55091"
         },
         {
           "pin1Id": "pin_1776773190555_vo1rb0nre",
-          "pin2Id": "pin_1793970468452_3fy6fpo0e"
+          "pin2Id": "pin-4b18d143"
         },
         {
           "pin1Id": "pin_1776773190555_run9yygg4",
-          "pin2Id": "pin_1793970468453_psvyf2x51"
+          "pin2Id": "pin-26e275f7"
         },
         {
           "pin1Id": "pin_1776773190555_7r72iscfi",
-          "pin2Id": "pin_1793970468454_23csndvgr"
+          "pin2Id": "pin-1806e3e5"
         },
         {
           "pin1Id": "pin_1776773190555_jnhsgkmxi",
-          "pin2Id": "pin_1793970468455_fbqxl2gwj"
+          "pin2Id": "pin-9ac815f1"
         },
         {
           "pin1Id": "pin_1776773190555_55nchirq7",
-          "pin2Id": "pin_1793970468456_81dxwx5kb"
+          "pin2Id": "pin-b4a968fc"
         },
         {
           "pin1Id": "pin_1776773190555_6wszt591i",
-          "pin2Id": "pin_1793970468457_ooltn8qm5"
+          "pin2Id": "pin-c43a8b22"
         },
         {
           "pin1Id": "pin_1776773190555_xvz7nm3ir",
-          "pin2Id": "pin_1793970468458_1htvzt1g3"
+          "pin2Id": "pin-1e80217d"
         }
       ]
     }
@@ -15365,12 +15134,6 @@
         "y": 1360
       }
     },
-    "comp_1791807146656_50yf5bf9n": {
-      "page_1775134636644_papirvaa4": {
-        "x": 362.5,
-        "y": 300
-      }
-    },
     "comp_1791930000001_fchgthmr1": {
       "page_1790200000001_hammond": {
         "x": 402.5,
@@ -15392,12 +15155,6 @@
     "comp_1791950000001_cc12vin": {
       "page_1775134636644_papirvaa4": {
         "x": 122.5,
-        "y": 600
-      }
-    },
-    "comp_1791950000002_cc12vout": {
-      "page_1775134636644_papirvaa4": {
-        "x": 382.5,
         "y": 600
       }
     },
@@ -15501,12 +15258,6 @@
         "y": 360
       }
     },
-    "comp_1793970468400_hy27rkwvl": {
-      "page_1775134636644_papirvaa4": {
-        "x": 500,
-        "y": 1600
-      }
-    },
     "comp_1793970468418_fuwxytntm": {
       "page_1775134636644_papirvaa4": {
         "x": 900,
@@ -15522,12 +15273,6 @@
     "comp_1793970468437_6t5kn7oll": {
       "page_1775134636644_papirvaa4": {
         "x": 1250,
-        "y": 1600
-      }
-    },
-    "comp_1793970468446_9mhncq272": {
-      "page_1775134636644_papirvaa4": {
-        "x": 1400,
         "y": 1600
       }
     }
@@ -16175,12 +15920,6 @@
         "width": 55
       }
     },
-    "comp_1791807146656_50yf5bf9n": {
-      "page_1775134636644_papirvaa4": {
-        "height": 10,
-        "width": 55
-      }
-    },
     "comp_1791930000001_fchgthmr1": {
       "page_1790200000001_hammond": {
         "height": 10,
@@ -16188,12 +15927,6 @@
       }
     },
     "comp_1791950000001_cc12vin": {
-      "page_1775134636644_papirvaa4": {
-        "height": 10,
-        "width": 55
-      }
-    },
-    "comp_1791950000002_cc12vout": {
       "page_1775134636644_papirvaa4": {
         "height": 10,
         "width": 55
@@ -17393,8 +17126,8 @@
       "category": "connector",
       "color": "#B2B2B2",
       "id": "comp_1775134678017_n6ripfu9d",
-      "label": "MidDtsch12-F",
-      "name": "Front-to-mid cable, mid end",
+      "label": "RearDtsch12-F",
+      "name": "Front-to-rear cable, rear end",
       "pins": [
         {
           "function": "Gnd",
@@ -17402,17 +17135,17 @@
           "label": "1"
         },
         {
-          "function": "CANHi-in",
+          "function": "CAN3-H in",
           "id": "pin-01ce749d",
           "label": "2"
         },
         {
-          "function": "CANLO-in",
+          "function": "CAN3-L in",
           "id": "pin-8d4cd305",
           "label": "3"
         },
         {
-          "function": "CSC +5V",
+          "function": "NC",
           "id": "pin-58361b7a",
           "label": "4"
         },
@@ -17432,11 +17165,12 @@
           "label": "7"
         },
         {
+          "function": "NC",
           "id": "pin-1806e3e5",
           "label": "8"
         },
         {
-          "function": "NegWeldedOut",
+          "function": "WeldedOut",
           "id": "pin-9ac815f1",
           "label": "9"
         },
@@ -17485,7 +17219,7 @@
           "label": "3"
         },
         {
-          "function": "CSC +5V",
+          "function": "NC",
           "id": "pin_1775221586255_evpd4jdyh",
           "label": "4"
         },
@@ -18208,7 +17942,7 @@
           "label": "3"
         },
         {
-          "function": "CSC +5V",
+          "function": "NC",
           "id": "pin_1776258564221_mpmqvgwhl",
           "label": "4"
         },
@@ -18901,22 +18635,22 @@
           "label": "1"
         },
         {
-          "function": "CANHi-in",
+          "function": "CAN3-H in",
           "id": "pin_1776773190555_a6wa2b45a",
           "label": "2"
         },
         {
-          "function": "CANLO-in",
+          "function": "CAN3-L in",
           "id": "pin_1776773190555_2umngk52s",
           "label": "3"
         },
         {
-          "function": "CANHI-Return",
+          "function": "NC",
           "id": "pin_1776773190555_ahgk5tm2z",
           "label": "4"
         },
         {
-          "function": "CANLO-Return",
+          "function": "NC",
           "id": "pin_1776773190555_z5ez83xub",
           "label": "5"
         },
@@ -22750,27 +22484,6 @@
       },
       "type": "component"
     },
-    "comp_1791807146656_50yf5bf9n": {
-      "id": "comp_1791807146656_50yf5bf9n",
-      "label": "GND_STUD (BB)",
-      "pageId": "page_1790200000001_hammond",
-      "pins": [
-        {
-          "id": "pin_1791807146658_vk77p8lr7",
-          "label": "1"
-        }
-      ],
-      "position": {
-        "x": 362.5,
-        "y": 300
-      },
-      "shape": "ferrule",
-      "size": {
-        "height": 10,
-        "width": 55
-      },
-      "type": "component"
-    },
     "comp_1791930000001_fchgthmr1": {
       "id": "comp_1791930000001_fchgthmr1",
       "label": "F-CHG_T",
@@ -22854,27 +22567,6 @@
       ],
       "position": {
         "x": 122.5,
-        "y": 600
-      },
-      "shape": "ferrule",
-      "size": {
-        "height": 10,
-        "width": 55
-      },
-      "type": "component"
-    },
-    "comp_1791950000002_cc12vout": {
-      "id": "comp_1791950000002_cc12vout",
-      "label": "F-L12V out (cancan)",
-      "pageId": "page_1791207584433_u4egvs73y",
-      "pins": [
-        {
-          "id": "p_cc12vout",
-          "label": "1"
-        }
-      ],
-      "position": {
-        "x": 382.5,
         "y": 600
       },
       "shape": "ferrule",
@@ -23252,79 +22944,6 @@
       },
       "type": "component"
     },
-    "comp_1793970468400_hy27rkwvl": {
-      "category": "connector",
-      "id": "comp_1793970468400_hy27rkwvl",
-      "label": "MidDtsch12-M",
-      "name": "Mid BatBox Signal in (JB bulkhead)",
-      "pins": [
-        {
-          "function": "Gnd",
-          "id": "pin_1793970468401_s5e9ufhcb",
-          "label": "1"
-        },
-        {
-          "function": "CAN3-H in",
-          "id": "pin_1793970468402_6yydx3297",
-          "label": "2"
-        },
-        {
-          "function": "CAN3-L in",
-          "id": "pin_1793970468403_nb90cd7l8",
-          "label": "3"
-        },
-        {
-          "function": "CSC +5V",
-          "id": "pin_1793970468404_y5z5mflne",
-          "label": "4"
-        },
-        {
-          "function": "NC",
-          "id": "pin_1793970468405_n7wmjd3f3",
-          "label": "5"
-        },
-        {
-          "function": "NC",
-          "id": "pin_1793970468406_9qrej11q1",
-          "label": "6"
-        },
-        {
-          "function": "HV- coil",
-          "id": "pin_1793970468407_nw9h3ls78",
-          "label": "7"
-        },
-        {
-          "function": "NC",
-          "id": "pin_1793970468408_u5aup20dc",
-          "label": "8"
-        },
-        {
-          "function": "Rear WeldedOut",
-          "id": "pin_1793970468409_5hac2ra3a",
-          "label": "9"
-        },
-        {
-          "function": "NC",
-          "id": "pin_1793970468410_578uaen42",
-          "label": "10"
-        },
-        {
-          "function": "NC",
-          "id": "pin_1793970468411_mbq2xyzbj",
-          "label": "11"
-        },
-        {
-          "function": "BAT+",
-          "id": "pin_1793970468412_b76y0up2w",
-          "label": "12"
-        }
-      ],
-      "position": {
-        "x": 500,
-        "y": 1600
-      },
-      "type": "component"
-    },
     "comp_1793970468418_fuwxytntm": {
       "category": "sensor",
       "id": "comp_1793970468418_fuwxytntm",
@@ -23350,6 +22969,16 @@
           "function": "CanLo",
           "id": "pin_1793970468422_ex7kctxq5",
           "label": "4"
+        },
+        {
+          "function": "CanHI-out",
+          "id": "pin_1796044500001_cnhiout01",
+          "label": "5"
+        },
+        {
+          "function": "CanLo-out",
+          "id": "pin_1796044500002_cnloout02",
+          "label": "6"
         }
       ],
       "position": {
@@ -23361,46 +22990,46 @@
     "comp_1793970468428_zqh1e2pc1": {
       "category": "connector",
       "id": "comp_1793970468428_zqh1e2pc1",
-      "label": "MidDT8-M",
-      "name": "Mid BatBox Signal out (JB bulkhead)",
+      "label": "RearDT8 (cable to mid)",
+      "name": "Cat6 to mid pack, rear-box plug (gland at mid, no connector)",
       "pins": [
         {
-          "function": "Gnd",
+          "function": "GND",
           "id": "pin_1793970468429_1w6amnnu5",
           "label": "1"
         },
         {
-          "function": "CAN3-H out",
+          "function": "CSC +5V",
           "id": "pin_1793970468430_ufr30h304",
           "label": "2"
         },
         {
-          "function": "CAN3-L out",
+          "function": "CAN3-H out",
           "id": "pin_1793970468431_x3gf2a0qt",
           "label": "3"
         },
         {
-          "function": "HV- coil",
+          "function": "CAN3-L out",
           "id": "pin_1793970468432_wc4n77u8e",
           "label": "4"
         },
         {
-          "function": "Rear WeldedOut",
+          "function": "CAN3-L return",
           "id": "pin_1793970468433_vszlehn7c",
           "label": "5"
         },
         {
-          "function": "BAT+",
+          "function": "CAN3-H return",
           "id": "pin_1793970468434_4ojzttubz",
           "label": "6"
         },
         {
-          "function": "Spare",
+          "function": "spare",
           "id": "pin_1793970468435_5xbnbvxiy",
           "label": "7"
         },
         {
-          "function": "Spare",
+          "function": "spare",
           "id": "pin_1793970468436_8k7j6zpiz",
           "label": "8"
         }
@@ -23414,125 +23043,52 @@
     "comp_1793970468437_6t5kn7oll": {
       "category": "connector",
       "id": "comp_1793970468437_6t5kn7oll",
-      "label": "MidDT8-F",
-      "name": "Mid-to-rear cable, mid end",
+      "label": "RearDT8 (bulkhead)",
+      "name": "Rear box DT8 bulkhead, feeds mid pack",
       "pins": [
         {
-          "function": "Gnd",
+          "function": "GND",
           "id": "pin_1793970468438_z6gu8cdih",
           "label": "1"
         },
         {
-          "function": "CAN3-H out",
+          "function": "CSC +5V",
           "id": "pin_1793970468439_w042rxbr0",
           "label": "2"
         },
         {
-          "function": "CAN3-L out",
+          "function": "CAN3-H out",
           "id": "pin_1793970468440_86f2u07xv",
           "label": "3"
         },
         {
-          "function": "HV- coil",
+          "function": "CAN3-L out",
           "id": "pin_1793970468441_uslf7h1bt",
           "label": "4"
         },
         {
-          "function": "Rear WeldedOut",
+          "function": "CAN3-L return",
           "id": "pin_1793970468442_anyh56muf",
           "label": "5"
         },
         {
-          "function": "BAT+",
+          "function": "CAN3-H return",
           "id": "pin_1793970468443_ypvtiik2j",
           "label": "6"
         },
         {
-          "function": "Spare",
+          "function": "spare",
           "id": "pin_1793970468444_eiuv8jtbw",
           "label": "7"
         },
         {
-          "function": "Spare",
+          "function": "spare",
           "id": "pin_1793970468445_5xk5utank",
           "label": "8"
         }
       ],
       "position": {
         "x": 1250,
-        "y": 1600
-      },
-      "type": "component"
-    },
-    "comp_1793970468446_9mhncq272": {
-      "category": "connector",
-      "id": "comp_1793970468446_9mhncq272",
-      "label": "RearDtsch12-F",
-      "name": "Mid-to-rear cable, rear end",
-      "pins": [
-        {
-          "function": "Gnd",
-          "id": "pin_1793970468447_9547hyf2t",
-          "label": "1"
-        },
-        {
-          "function": "CANHi-in",
-          "id": "pin_1793970468448_job48rfny",
-          "label": "2"
-        },
-        {
-          "function": "CANLO-in",
-          "id": "pin_1793970468449_151x67jgx",
-          "label": "3"
-        },
-        {
-          "function": "CANHI-Return",
-          "id": "pin_1793970468450_3ve8c6abn",
-          "label": "4"
-        },
-        {
-          "function": "CANLO-Return",
-          "id": "pin_1793970468451_ub9x40wlr",
-          "label": "5"
-        },
-        {
-          "function": "PreCharge",
-          "id": "pin_1793970468452_3fy6fpo0e",
-          "label": "6"
-        },
-        {
-          "function": "Contactor",
-          "id": "pin_1793970468453_psvyf2x51",
-          "label": "7"
-        },
-        {
-          "function": "",
-          "id": "pin_1793970468454_23csndvgr",
-          "label": "8"
-        },
-        {
-          "function": "NegWeldedOut",
-          "id": "pin_1793970468455_fbqxl2gwj",
-          "label": "9"
-        },
-        {
-          "function": "ISA1+",
-          "id": "pin_1793970468456_81dxwx5kb",
-          "label": "10"
-        },
-        {
-          "function": "ISA1-",
-          "id": "pin_1793970468457_ooltn8qm5",
-          "label": "11"
-        },
-        {
-          "function": "BAT+",
-          "id": "pin_1793970468458_1htvzt1g3",
-          "label": "12"
-        }
-      ],
-      "position": {
-        "x": 1400,
         "y": 1600
       },
       "type": "component"
@@ -24967,23 +24523,23 @@
       },
       "page_1775134636644_papirvaa4": {
         "comp_1776258586725_fo2lyivey": 0,
-        "cond_1775221681555_yj7gah36q": 20,
-        "cond_1775221727068_2pgxvfxk7": -91,
-        "cond_1775221746236_wrw2lrcms": 80,
-        "cond_1775221750305_3ll2soowq": -46,
-        "cond_1775221752887_bznln8qmq": -6,
-        "cond_1775221755842_yxl9xxkeh": -26,
-        "cond_1775221758554_p6cce4naq": -31,
-        "cond_1775221760788_ryco0i0jx": -46,
-        "cond_1775221764692_32a7043l4": 109,
-        "cond_1775221768587_iyi3xj0kf": 40,
-        "cond_1775221771786_y1vxrhb73": 35,
+        "cond_1775221681555_yj7gah36q": -797.5,
+        "cond_1775221727068_2pgxvfxk7": -842.5,
+        "cond_1775221746236_wrw2lrcms": -847.5,
+        "cond_1775221750305_3ll2soowq": -892.5,
+        "cond_1775221752887_bznln8qmq": -922.5,
+        "cond_1775221755842_yxl9xxkeh": -877.5,
+        "cond_1775221758554_p6cce4naq": -847.5,
+        "cond_1775221760788_ryco0i0jx": -882.5,
+        "cond_1775221764692_32a7043l4": -767.5,
+        "cond_1775221768587_iyi3xj0kf": -877.5,
+        "cond_1775221771786_y1vxrhb73": -877.5,
         "cond_1775221774811_ymjoyjpif": 155,
         "cond_1776256658810_q7lt8o234": 50,
         "cond_1776256773073_k389547ga": 30,
-        "cond_1776256993261_1gm4eqbkv": 196.5,
+        "cond_1776256993261_1gm4eqbkv": 276.5,
         "cond_1776256993261_1gm4eqbkv:comp_1776256807046_xmjg1kvzi": 0,
-        "cond_1776257027050_10br7dyw0": 186.5,
+        "cond_1776257027050_10br7dyw0": 266.5,
         "cond_1776257060676_fb39u8nmt": -40,
         "cond_1776257060676_fb39u8nmt:comp_1776256807046_xmjg1kvzi": 0,
         "cond_1776257075164_qsgu7tpl8": -50,
@@ -25007,22 +24563,22 @@
         "cond_1776344332845_p88kh23b9:comp_1776343873377_iiigi3tom": 80,
         "cond_1776344344145_52rq6i96t": 0,
         "cond_1776344344145_52rq6i96t:comp_1776343916105_zk2saoam3": 105,
-        "cond_1776515413789_cssmwhhjx": 1710,
-        "cond_1776515419962_nukb2y5wb": 1710,
+        "cond_1776515413789_cssmwhhjx": 174,
+        "cond_1776515419962_nukb2y5wb": 179,
         "cond_1776691793761_zkz5r4o9w:comp_1776688804488_yzbg2he0h": -300,
         "cond_1776772124804_ktlzxysvv": 140,
         "cond_1776772234967_7h5np9v0g": 280,
         "cond_1776772241027_9c4zhowhx": 255,
-        "cond_1776772505320_s0519fb0k": 10.5,
-        "cond_1776772640781_gum6mqv9q": 905,
-        "cond_1776772661399_4c7bpqmw9": 905,
-        "cond_1776773247023_u42mz8e0h": 261.5,
-        "cond_1776773268260_q7y4vjrl6": 221.5,
+        "cond_1776772505320_s0519fb0k": 93,
+        "cond_1776772640781_gum6mqv9q": 1027.5,
+        "cond_1776772661399_4c7bpqmw9": 1027.5,
+        "cond_1776773247023_u42mz8e0h": 65,
+        "cond_1776773268260_q7y4vjrl6": 45,
         "cond_1776773296102_ntmkbdi4c": -40,
         "cond_1776773301706_gc3z8a9yp": -40,
         "cond_1776773399864_7jd2k12c8": -31,
         "cond_1776773405302_hai2pz7r7": -51,
-        "cond_1776773452776_gkxr73vwf": -392.5,
+        "cond_1776773452776_gkxr73vwf": -955,
         "cond_1776773452776_gkxr73vwf:comp_1776773190555_vrsh6dcrd": -75,
         "cond_1776773646595_dqfc8p2yu": 335,
         "cond_1776773652428_3rnq8rkdr": 270,
@@ -25046,42 +24602,42 @@
         "cond_1776775921763_sid7pjqko:comp_1776688804488_yzbg2he0h": -60,
         "cond_1776775945324_ysdjeo0l9:comp_1776688804488_yzbg2he0h": 100,
         "cond_1776775973643_uoj84raw1:comp_1776688804488_yzbg2he0h": -75,
-        "cond_1776861259867_38fjilzv4": 1021.5,
-        "cond_1776861285548_an09ewsog": 570,
+        "cond_1776861259867_38fjilzv4": 118,
+        "cond_1776861285548_an09ewsog": 197.5,
         "cond_1776861381399_ixin4maos": 305,
         "cond_1776861417767_vfn2n4p2v": 290,
         "cond_1776861580939_je44iby66:comp_1776773190555_vrsh6dcrd": -20,
-        "cond_1776861617265_limfwtt4c": -392.5,
+        "cond_1776861617265_limfwtt4c": -955,
         "cond_1776861617265_limfwtt4c:comp_1776773190555_vrsh6dcrd": -25,
         "cond_1776861673648_n5x83nffs:comp_1776688804488_yzbg2he0h": 25,
         "cond_1776861708728_5c5b740j9:comp_1776688804488_yzbg2he0h": -45,
-        "cond_1776863042671_mv6x678f0": 72.5,
-        "cond_1776863137018_lmbe6nbhh": 522.5,
-        "cond_1776863174844_bntbhnomd": 522.5,
+        "cond_1776863042671_mv6x678f0": 187.5,
+        "cond_1776863137018_lmbe6nbhh": 535,
+        "cond_1776863174844_bntbhnomd": 535,
         "cond_1776863174844_bntbhnomd:comp_1776862999592_shlbjyx30": 0,
-        "cond_1776863253235_u1hxj4ala": -22,
-        "cond_1776863392321_jku15q30f": -392.5,
+        "cond_1776863253235_u1hxj4ala": -9.5,
+        "cond_1776863392321_jku15q30f": -955,
         "cond_1776863392321_jku15q30f:comp_1776773190555_vrsh6dcrd": -55,
         "cond_1776864266271_5n6kg0a0k:comp_1775134678017_n6ripfu9d": 260,
-        "cond_1776864410565_o7reu2lpi": 45,
+        "cond_1776864410565_o7reu2lpi": -862.5,
         "cond_1776864524313_jvd95zxox": 5,
         "cond_1776864524313_jvd95zxox:comp_1776862999592_shlbjyx30": 20,
         "cond_1776948207710_6tk9ljetd": 145,
         "cond_1776948277410_m6pvwv42b": 125,
         "cond_1777380152424_x0ra7ur5a": 190,
         "cond_1777380180583_knh8ry78z": 135,
-        "cond_1777381968822_pbhgaf3vp": 369.5,
-        "cond_1777382116214_a36uchgu1": 905,
-        "cond_1777382314786_42ddfpb58": 547.5,
-        "cond_1777384187581_r3y4kw4fx": 547.5,
+        "cond_1777381968822_pbhgaf3vp": 88,
+        "cond_1777382116214_a36uchgu1": 1027.5,
+        "cond_1777382314786_42ddfpb58": 560,
+        "cond_1777384187581_r3y4kw4fx": 560,
         "cond_1790163234210_cgtrrvnau": -157.5,
         "cond_1790258439987_zuk6w2eiw": -212.75,
         "cond_1790259184786_5zs10a4b6": 1167.5,
         "cond_1790259184788_kqoameu3o": 1082.5,
         "cond_1790259184790_y85wb27dh": 1765,
         "cond_1790259184793_eay54togm": 1645,
-        "cond_1791600200_c1a_h": 570,
-        "cond_1791600200_c1a_l": 570,
+        "cond_1791600200_c1a_h": 582.5,
+        "cond_1791600200_c1a_l": 582.5,
         "cond_1791600200_c1b_h": 542.5,
         "cond_1791600200_c1b_l": 542.5,
         "cond_1791602000_bmspwr": 610,
@@ -25089,28 +24645,28 @@
         "cond_1791720818752_i38tbt9s0": 220,
         "cond_1791720881071_u64sf84ag": 292.5,
         "cond_1791720884020_0jvgvo014": 292.5,
-        "cond_1791722083776_1k1xp0dt7": 329.5,
-        "cond_1791722090070_09momurxv": 299.5,
-        "cond_1791722109285_jpp6korwg": 22.5,
-        "cond_1791722112771_jzlbr55gt": -17.5,
-        "cond_1791722263042_myaqrdw6p": -42.5,
-        "cond_1791723301889_b9h1miwlu": 72.5,
-        "cond_1791723301889_iucenwx1d": 67.5,
-        "cond_1791726210359_ez0od0lpa": -7.5,
-        "cond_1791726215095_8ud1xh3te": -37.5,
-        "cond_1791803934491_glht988ve": 117.5,
-        "cond_1791803939301_qmetsiohl": 32.5,
-        "cond_1791805670994_u6kkdspup": 29.5,
-        "cond_1791805671002_b964hujj5": -20.5,
+        "cond_1791722083776_1k1xp0dt7": 53,
+        "cond_1791722090070_09momurxv": 23,
+        "cond_1791722109285_jpp6korwg": 157.5,
+        "cond_1791722112771_jzlbr55gt": 167.5,
+        "cond_1791722263042_myaqrdw6p": 229,
+        "cond_1791723301889_b9h1miwlu": -32.5,
+        "cond_1791723301889_iucenwx1d": -325,
+        "cond_1791726210359_ez0od0lpa": -27.5,
+        "cond_1791726215095_8ud1xh3te": -17.5,
+        "cond_1791803934491_glht988ve": -190.5,
+        "cond_1791803939301_qmetsiohl": -195.5,
+        "cond_1791805670994_u6kkdspup": -214.25,
+        "cond_1791805671002_b964hujj5": -231.75,
         "cond_1791807146662_sq5a1h3ay": 1073.75,
         "cond_1791807146662_sq5a1h3ay:comp_1791807146656_50yf5bf9n": 2.429798785191167,
-        "cond_1791950000011_wi": 1482.5,
-        "cond_1791950000011_wi:comp_1791950000001_cc12vin": -13.969808917878709,
+        "cond_1791950000011_wi": 1298.75,
+        "cond_1791950000011_wi:comp_1791950000001_cc12vin": 7.324054857023299,
         "cond_1791950000013_wo": 1350,
         "cond_1791950000013_wo:comp_1791950000002_cc12vout": -10.321033205628735,
         "cond_1793968685149_z1lwljb0a": 223.5,
         "cond_1793968703572_k0fi9nhen": 219,
-        "cond_1793969102164_90nyt32vh": 905,
+        "cond_1793969102164_90nyt32vh": 1027.5,
         "cond_1793970468463_hl5spkg1l": -89,
         "cond_1793970468464_bc5u9pw11": -109,
         "cond_1793970468466_0woonsd9a": -17.5,
@@ -25131,9 +24687,21 @@
         "cond_1793970468486_43g4964j1": 14,
         "cond_1793970468487_1hp0rb3m6": 49,
         "cond_1795612746845_3pwd6z2l7": -907.5,
-        "cond_1795952739564_e0yjylo6i": 63,
+        "cond_1795952739564_e0yjylo6i": 75.5,
         "cond_1795952739567_2vvzve5e3": 229,
-        "cond_1795952739569_5roc7gbsy": 249
+        "cond_1795952739569_5roc7gbsy": 249,
+        "cond_1796044600002_8xtnozptw": 222.5,
+        "cond_1796044600003_wbizu4bis": 222.5,
+        "cond_1796044600005_nhq4htpke": 277.5,
+        "cond_1796044600006_zoqvd36j3": 267.5,
+        "cond_1796044600008_eiurgj920": 300,
+        "cond_1796044600009_mpzuxbzhl": 300,
+        "cond_1796044600011_zqxa9uvjr": 20,
+        "cond_1796044600012_xoeh5hszh": 20,
+        "cond_1796044600013_3r8hpnjpp": 20,
+        "cond_1796044600014_o5lc1pa10": 20,
+        "cond_1796044600015_x3j4n49tp": -27.5,
+        "cond_1796044600016_0zscmyao6": 20
       },
       "page_1775736570521_o8rlj101e": {
         "cond_1775736753977_0navha9cs": -95,
@@ -25820,7 +25388,7 @@
           "y": -90
         },
         "cond_1791950000011_wi:comp_1791950000001_cc12vin": {
-          "x": -27.939617835757417,
+          "x": 14.648109714046598,
           "y": 0
         },
         "cond_1791950000013_wo:comp_1791950000002_cc12vout": {
@@ -29566,12 +29134,12 @@
           "y": 1475
         },
         "comp_1775134678017_n6ripfu9d": {
-          "x": 1650,
-          "y": 1300
+          "x": 1625,
+          "y": 755
         },
         "comp_1775221586252_s5h3nfh1w": {
-          "x": 1650,
-          "y": 756
+          "x": 1410,
+          "y": 755
         },
         "comp_1775568877697_2pja1gx0n": {
           "x": 252.5,
@@ -29686,24 +29254,24 @@
           "y": 295
         },
         "comp_1776256591026_eu93mxvwr": {
-          "x": 3015,
-          "y": 2935
+          "x": 2205,
+          "y": 895
         },
         "comp_1776256807046_xmjg1kvzi": {
-          "x": 3020,
-          "y": 3115
+          "x": 2050,
+          "y": 1285
         },
         "comp_1776258564221_0egcakkiz": {
           "x": 1200,
           "y": 756
         },
         "comp_1776258586725_fo2lyivey": {
-          "x": 800,
-          "y": 1600
+          "x": 825,
+          "y": 1080
         },
         "comp_1776258586726_zzkltvrnd": {
-          "x": 800,
-          "y": 1850
+          "x": 825,
+          "y": 1330
         },
         "comp_1776343873377_iiigi3tom": {
           "x": 1360,
@@ -29714,8 +29282,8 @@
           "y": 820
         },
         "comp_1776515370317_dv5fj8lyi": {
-          "x": 3240,
-          "y": 3155
+          "x": 2060,
+          "y": 1455
         },
         "comp_1776516062330_54e76naqc": {
           "x": 355,
@@ -29798,8 +29366,8 @@
           "y": 405
         },
         "comp_1776688804488_yzbg2he0h": {
-          "x": 475,
-          "y": 755
+          "x": 720,
+          "y": 300
         },
         "comp_1776690301933_gu3c93svq": {
           "x": 365,
@@ -29834,16 +29402,16 @@
           "y": 1235
         },
         "comp_1776773190555_vrsh6dcrd": {
-          "x": 2975,
-          "y": 2597.5
+          "x": 1850,
+          "y": 762.5
         },
         "comp_1776774642454_6gjwspymq": {
           "x": 472.5,
           "y": 300
         },
         "comp_1776862999592_shlbjyx30": {
-          "x": 800,
-          "y": 1300
+          "x": 825,
+          "y": 890
         },
         "comp_1776864166858_3jd56h2lw": {
           "x": 670,
@@ -30598,40 +30166,40 @@
           "y": 1325
         },
         "comp_1791600000001_isa": {
-          "x": 800,
-          "y": 2100
+          "x": 825,
+          "y": 1580
         },
         "comp_1791600000002_cscf1": {
           "x": 835,
           "y": 745
         },
         "comp_1791723301889_fhwonr1pm": {
-          "x": 875,
-          "y": 335
+          "x": 90,
+          "y": 360
         },
         "comp_1791803873068_oo05xr716": {
-          "x": 45,
-          "y": 355
+          "x": -250,
+          "y": 405
         },
         "comp_1791804111575_qr6lnr3pp": {
-          "x": -202,
-          "y": 355
+          "x": -417,
+          "y": 405
         },
         "comp_1791805019251_egyw5lztc": {
           "x": 1160,
           "y": 765
         },
         "comp_1791805670987_o9qhhr9ua": {
-          "x": 27.5,
-          "y": 645
+          "x": -547.5,
+          "y": 445
         },
         "comp_1791805670996_lp8y6nvuw": {
-          "x": -42.5,
-          "y": 460
+          "x": -547.5,
+          "y": 465
         },
         "comp_1791807146656_50yf5bf9n": {
-          "x": -67.5,
-          "y": 765
+          "x": -180,
+          "y": 660
         },
         "comp_1791930000001_fchgthmr1": {
           "x": 402.5,
@@ -30646,12 +30214,12 @@
           "y": 675
         },
         "comp_1791950000001_cc12vin": {
-          "x": 0,
-          "y": 1096
+          "x": -547.5,
+          "y": 505
         },
         "comp_1791950000002_cc12vout": {
-          "x": 0,
-          "y": 1244
+          "x": -180,
+          "y": 570
         },
         "comp_1791960000001_ccgnd": {
           "x": 120,
@@ -30726,20 +30294,20 @@
           "y": 756
         },
         "comp_1793970468418_fuwxytntm": {
-          "x": 2117.5,
-          "y": 1755
+          "x": 1932.5,
+          "y": 1680
         },
         "comp_1793970468423_juwyz4dp8": {
           "x": 2050,
           "y": 1980
         },
         "comp_1793970468428_zqh1e2pc1": {
-          "x": 2050,
-          "y": 2210
+          "x": 2175,
+          "y": 1680
         },
         "comp_1793970468437_6t5kn7oll": {
-          "x": 2450,
-          "y": 2210
+          "x": 2380,
+          "y": 1680
         },
         "comp_1793970468446_9mhncq272": {
           "x": 2450,
