@@ -71,6 +71,8 @@ J20 key notch), 4 layers, J20 centred on the top edge, ESP32 antenna flush with 
 (copper keep-out under it), case holes, first-pass block placement (tall parts in the top third).
 The script refuses to overwrite an existing board (`--force` discards it). From here: edit in KiCad,
 "Update PCB from Schematic" after schematic changes.
+Stackup: F.Cu signals / In1 GND plane / In2 +3V3 plane (PAWL_12V strip on In2 and B.Cu) / B.Cu
+signals. Every SMD GND and +3V3 pad has a via beside it to its plane.
 Net classes (kicad_pro): Motor = PAWL_12V, MOT_OUT (3 mm min; route as zones on 2-3 layers with
 via stitching - 20 A stall); Power = VIN_12V, VIN_F, +12V_LOGIC, +3V3, BUCK_SW, GND (0.5 mm,
 0.8/0.4 vias); Default 0.2 mm for signals. Expected DRC items: U2 courtyard (on-board
