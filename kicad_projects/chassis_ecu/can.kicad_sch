@@ -1277,7 +1277,7 @@
 		)
 		(uuid "5eef9b1c-8225-58ec-a44c-ac5d845a0eba")
 	)
-	(text "CAN1 = native TWAI (vehicle bus), in + out pins on J20 (daisy chain).\nRs = CAN1_RS (IO13): drive LOW = high-speed, HIGH = standby (~0.4 mA vs ~10 mA recessive).\nR17 holds Rs low through 10k when IO13 floats (reset): that is slope-control mode, still on the bus.\nFirmware: drive IO13 low before starting TWAI.\n120R terminator on a solder jumper, default OPEN (mid-bus)."
+	(text "CAN1 = native TWAI (vehicle bus), in + out pins on J20 (daisy chain).\nRs = CAN1_RS (IO37): drive LOW = high-speed, HIGH = standby (~0.4 mA vs ~10 mA recessive).\nR17 holds Rs low through 10k when IO37 floats (reset): that is slope-control mode, still on the bus.\nFirmware: drive IO37 low before starting TWAI.\n120R terminator on a solder jumper, default OPEN (mid-bus)."
 		(exclude_from_sim no)
 		(at 20 15 0)
 		(effects

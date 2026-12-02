@@ -108,18 +108,18 @@ antenna keep-out, not used here) and the paired case holes H1/H2, H3/H4 overlap.
 ## ESP32-S3 pin map
 | GPIO | Net | GPIO | Net |
 |---|---|---|---|
-| IO0 | ESP_BOOT (JP4 pad) | IO35-38 | OPTO_IN1-4 (P_SENSE, BRAKE, WELD1, WELD2; active-low) |
+| IO0 | ESP_BOOT (JP4 pad) | IO11-14 | OPTO_IN1-4 (P_SENSE, BRAKE, WELD1, WELD2; active-low) |
 | IO1 | CP_LVL (ADC1) | IO39 | PAWL_INH (10k pull-down) |
 | IO2 | PP_SENSE (ADC1) | IO40 | CAN1_TXD |
 | IO4 / IO5 / IO10 | ANA1-3 (ADC1, J10) | IO21 | CAN1_RXD |
 | IO6 | PAWL_IS (ADC1) | IO41 | CP_DUTY |
 | IO7 | VSENSE_12V (ADC1) | IO42 | CP_S2_OPEN |
 | IO8 / IO9 | AIN1 / AIN2 (ADC1, J20) | IO47 | IMU_INT1 |
-| IO11 / IO12 | EXP_GPIO1 / 2 (J10) | IO48 | PAWL_DRV |
+| IO35 / IO36 | EXP_GPIO1 / 2 (J10) | IO48 | PAWL_DRV |
 | IO15 / IO16 | I2C_SDA / I2C_SCL | IO17 / IO18 | LED_STAT1 / LED_STAT2 |
-| IO13 | CAN1_RS (low = run, high = standby; 10k pull-down) | | |
+| IO37 | CAN1_RS (low = run, high = standby; 10k pull-down) | | |
 | IO19 / IO20 | USB D- / D+ | IO43 / IO44 | UART TX / RX (J2, DNP) |
-| unused | IO14 | strapping, NC | IO3, IO45, IO46 |
+| unused | IO38 | strapping, NC | IO3, IO45, IO46 |
 
 ## I2C
 0x6A LSM6DSO. J10 brings the bus out for add-ons.

@@ -147,11 +147,11 @@ def build():
            'runs from 12V, so bench programming needs the 12V supply.\n'
            'ADC1 (IO1-10) for analog; ADC2 is unusable with WiFi.\n'
            'ADC1: IO1 CP_LVL, IO2 PP_SENSE, IO4/5/10 ANA1-3 (J10), IO6 PAWL_IS, IO7 VSENSE_12V, IO8/9 AIN1/2.\n'
-           'Opto inputs IO35-38 (active-low), PAWL_INH IO39, status LEDs IO17 / IO18, J10 GPIO IO11 / IO12.\n'
-           'CAN1 TXD / RXD on IO40 / IO21: IO17 / IO18 glitch at power-up (datasheet table 2-2).  CAN1_RS IO13.\n'
+           'Opto inputs IO11-14 (active-low, RTC: deep-sleep wake capable), PAWL_INH IO39, LEDs IO17 / IO18, J10 GPIO IO35 / IO36.\n'
+           'CAN1 TXD / RXD on IO40 / IO21: IO17 / IO18 glitch at power-up (datasheet table 2-2).  CAN1_RS IO37.\n'
            'ADC1 effective range 0-2.9 V (12 dB attenuation).\n'
            'BOOT / RESET = solder-jumper pads (short with tweezers); USB auto-reset covers normal flashing.\n'
-           'Spare (unconnected): IO14.',
+           'Spare (unconnected): IO38.',
            20, 15)
     s.paper = 'A3'
     s.head('ESP32-S3 module', 152.4, 172.72)
@@ -159,14 +159,14 @@ def build():
         'GND': 'GND', '3V3': '+3V3', 'EN': 'ESP_EN', 'IO0': 'ESP_BOOT',
         'IO1': 'CP_LVL', 'IO2': 'PP_SENSE', 'IO4': 'ANA1', 'IO5': 'ANA2', 'IO6': 'PAWL_IS',
         'IO7': 'VSENSE_12V', 'IO8': 'AIN1_ADC', 'IO9': 'AIN2_ADC', 'IO10': 'ANA3', 'IO47': 'IMU_INT1',
-        'IO11': 'EXP_GPIO1', 'IO12': 'EXP_GPIO2', 'IO21': 'CAN1_RXD', 'IO13': 'CAN1_RS',
+        'IO35': 'EXP_GPIO1', 'IO36': 'EXP_GPIO2', 'IO21': 'CAN1_RXD', 'IO37': 'CAN1_RS',
         'IO15': 'I2C_SDA', 'IO16': 'I2C_SCL',
-        'IO35': 'OPTO_IN1', 'IO36': 'OPTO_IN2', 'IO37': 'OPTO_IN3', 'IO38': 'OPTO_IN4',
+        'IO11': 'OPTO_IN1', 'IO12': 'OPTO_IN2', 'IO13': 'OPTO_IN3', 'IO14': 'OPTO_IN4',
         'IO39': 'PAWL_INH', 'IO40': 'CAN1_TXD',
         'IO17': 'LED_STAT1', 'IO18': 'LED_STAT2',
         'IO41': 'CP_DUTY', 'IO42': 'CP_S2_OPEN', 'IO48': 'PAWL_DRV',
         'TXD0': 'UART_TX', 'RXD0': 'UART_RX', 'USB_D-': 'USB_DM', 'USB_D+': 'USB_DP',
-    }, 'RF_Module:ESP32-S3-WROOM-1', nc=['IO3', 'IO45', 'IO46', 'IO14'],
+    }, 'RF_Module:ESP32-S3-WROOM-1', nc=['IO3', 'IO45', 'IO46', 'IO38'],
         fields={'LCSC': 'C2913197'}, at=(165.1, 127.0), text='below-left')
     CV(s, 'C10', '22uF 10V X7R', '+3V3', 'GND', (172.72, 66.04), C1206)
     CV(s, 'C11', '100nF', '+3V3', 'GND', (154.94, 66.04))
@@ -207,9 +207,9 @@ def build():
 
     s = b.sheet('CAN', 'can.kicad_sch')
     s.note('CAN1 = native TWAI (vehicle bus), in + out pins on J20 (daisy chain).\n'
-           'Rs = CAN1_RS (IO13): drive LOW = high-speed, HIGH = standby (~0.4 mA vs ~10 mA recessive).\n'
-           'R17 holds Rs low through 10k when IO13 floats (reset): that is slope-control mode, still on the bus.\n'
-           'Firmware: drive IO13 low before starting TWAI.\n'
+           'Rs = CAN1_RS (IO37): drive LOW = high-speed, HIGH = standby (~0.4 mA vs ~10 mA recessive).\n'
+           'R17 holds Rs low through 10k when IO37 floats (reset): that is slope-control mode, still on the bus.\n'
+           'Firmware: drive IO37 low before starting TWAI.\n'
            '120R terminator on a solder jumper, default OPEN (mid-bus).',
            20, 15)
     s.paper = 'A3'
@@ -273,7 +273,7 @@ def status_led(s, rref, dref, net, anode, x, tap):
 
 def io_sheet(b):
     s = b.sheet('IO', 'io.kicad_sch')
-    s.note('Opto inputs -> native GPIO IO35-38, ACTIVE-LOW (collector pulled up to 3V3).\n'
+    s.note('Opto inputs -> native GPIO IO11-14, ACTIVE-LOW (collector pulled up to 3V3).\n'
            'Opto inputs: 12V -> 2.2k (IN1 P_SENSE 4.7k: light tap on a shared sense line) -> LTV-357T.\n'
            'J10 (DNP) expansion: I2C, ANA1-3 (raw ESP32 ADC1, 0-2.9 V), 2 GPIO.',
            20, 15)

@@ -3016,7 +3016,7 @@
 		)
 		(uuid "882df74b-d30f-52d9-85d3-f4cd1e52472f")
 	)
-	(text "ESP32-S3-WROOM-1-N4 (4 MB flash, no PSRAM; PCB antenna).  JLC-assembled (bottom GND pad).\n4 MB = 2 x ~1.9 MB OTA slots (min_spiffs).  -1-N8 is a drop-in if more flash is ever needed.\nSame pad pattern; the -1 footprint outline covers both.  Keep the antenna end clear of copper.\nStrapping: IO0 = BOOT (button), IO3 / IO45 / IO46 left unconnected.\nUSB: data only (native USB-Serial-JTAG).  VBUS feeds only the ESD part; the board\nruns from 12V, so bench programming needs the 12V supply.\nADC1 (IO1-10) for analog; ADC2 is unusable with WiFi.\nADC1: IO1 CP_LVL, IO2 PP_SENSE, IO4/5/10 ANA1-3 (J10), IO6 PAWL_IS, IO7 VSENSE_12V, IO8/9 AIN1/2.\nOpto inputs IO35-38 (active-low), PAWL_INH IO39, status LEDs IO17 / IO18, J10 GPIO IO11 / IO12.\nCAN1 TXD / RXD on IO40 / IO21: IO17 / IO18 glitch at power-up (datasheet table 2-2).  CAN1_RS IO13.\nADC1 effective range 0-2.9 V (12 dB attenuation).\nBOOT / RESET = solder-jumper pads (short with tweezers); USB auto-reset covers normal flashing.\nSpare (unconnected): IO14."
+	(text "ESP32-S3-WROOM-1-N4 (4 MB flash, no PSRAM; PCB antenna).  JLC-assembled (bottom GND pad).\n4 MB = 2 x ~1.9 MB OTA slots (min_spiffs).  -1-N8 is a drop-in if more flash is ever needed.\nSame pad pattern; the -1 footprint outline covers both.  Keep the antenna end clear of copper.\nStrapping: IO0 = BOOT (button), IO3 / IO45 / IO46 left unconnected.\nUSB: data only (native USB-Serial-JTAG).  VBUS feeds only the ESD part; the board\nruns from 12V, so bench programming needs the 12V supply.\nADC1 (IO1-10) for analog; ADC2 is unusable with WiFi.\nADC1: IO1 CP_LVL, IO2 PP_SENSE, IO4/5/10 ANA1-3 (J10), IO6 PAWL_IS, IO7 VSENSE_12V, IO8/9 AIN1/2.\nOpto inputs IO11-14 (active-low, RTC: deep-sleep wake capable), PAWL_INH IO39, LEDs IO17 / IO18, J10 GPIO IO35 / IO36.\nCAN1 TXD / RXD on IO40 / IO21: IO17 / IO18 glitch at power-up (datasheet table 2-2).  CAN1_RS IO37.\nADC1 effective range 0-2.9 V (12 dB attenuation).\nBOOT / RESET = solder-jumper pads (short with tweezers); USB auto-reset covers normal flashing.\nSpare (unconnected): IO38."
 		(exclude_from_sim no)
 		(at 20 15 0)
 		(effects
@@ -3116,12 +3116,12 @@
 		(uuid "0bca1af1-7a16-54a5-bad3-3f2b5c774833")
 	)
 	(no_connect
-		(at 180.34 144.78)
-		(uuid "84f21ebd-b709-5d08-9338-fe3e23b8013a")
+		(at 180.34 129.54)
+		(uuid "2e18d101-ade9-5722-98f2-69050c735625")
 	)
 	(no_connect
-		(at 149.86 144.78)
-		(uuid "952c414c-adcd-50cf-8c97-51631010bddf")
+		(at 180.34 144.78)
+		(uuid "84f21ebd-b709-5d08-9338-fe3e23b8013a")
 	)
 	(no_connect
 		(at 266.7 91.44)
@@ -3727,16 +3727,6 @@
 	)
 	(wire
 		(pts
-			(xy 180.34 129.54) (xy 182.88 129.54)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "743a641b-8adb-52bd-93c3-8ef323fe4c05")
-	)
-	(wire
-		(pts
 			(xy 180.34 127) (xy 182.88 127)
 		)
 		(stroke
@@ -3744,6 +3734,16 @@
 			(type default)
 		)
 		(uuid "75691738-1834-5137-9972-d8e64b2b2220")
+	)
+	(wire
+		(pts
+			(xy 149.86 144.78) (xy 147.32 144.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "77912870-76eb-570e-91c5-23000095584b")
 	)
 	(wire
 		(pts
@@ -4460,7 +4460,7 @@
 			)
 		)
 	)
-	(global_label "EXP_GPIO2"
+	(global_label "OPTO_IN2"
 		(shape passive)
 		(at 147.32 139.7 180)
 		(fields_autoplaced yes)
@@ -4483,7 +4483,7 @@
 			)
 		)
 	)
-	(global_label "OPTO_IN1"
+	(global_label "EXP_GPIO1"
 		(shape passive)
 		(at 182.88 121.92 0)
 		(fields_autoplaced yes)
@@ -4598,7 +4598,7 @@
 			)
 		)
 	)
-	(global_label "OPTO_IN2"
+	(global_label "EXP_GPIO2"
 		(shape passive)
 		(at 182.88 124.46 0)
 		(fields_autoplaced yes)
@@ -4621,7 +4621,7 @@
 			)
 		)
 	)
-	(global_label "CAN1_RS"
+	(global_label "OPTO_IN3"
 		(shape passive)
 		(at 147.32 142.24 180)
 		(fields_autoplaced yes)
@@ -4644,7 +4644,7 @@
 			)
 		)
 	)
-	(global_label "OPTO_IN3"
+	(global_label "CAN1_RS"
 		(shape passive)
 		(at 182.88 127 0)
 		(fields_autoplaced yes)
@@ -4703,6 +4703,29 @@
 		(uuid "99ffe078-a776-5944-8be6-5398989769cf")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 147.32 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "OPTO_IN4"
+		(shape passive)
+		(at 147.32 144.78 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "9ce154a6-465a-5794-a154-66a026a54bfd")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 147.32 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4943,7 +4966,7 @@
 			)
 		)
 	)
-	(global_label "EXP_GPIO1"
+	(global_label "OPTO_IN1"
 		(shape passive)
 		(at 147.32 137.16 180)
 		(fields_autoplaced yes)
@@ -4979,29 +5002,6 @@
 		(uuid "fbe278de-8c03-5efc-bd98-66eeea526f82")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 182.88 134.62 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "OPTO_IN4"
-		(shape passive)
-		(at 182.88 129.54 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "fcedc8f4-55ad-58f2-9136-50f48bc90d10")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 182.88 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
