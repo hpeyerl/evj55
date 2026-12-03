@@ -35966,6 +35966,14 @@
 		(uuid "b55b06e0-3223-4c46-a01e-48dfd1ca4893")
 	)
 	(segment
+		(start 176.6 68.2)
+		(end 177.4 68.8)
+		(width 0.3)
+		(layer "F.Cu")
+		(net "PAWL_12V")
+		(uuid "53222472-2a18-4ebf-983e-f10e1b5ef3df")
+	)
+	(segment
 		(start 176.6 74)
 		(end 176.6 71.2)
 		(width 0.2)
@@ -36076,6 +36084,14 @@
 		(layers "F.Cu" "B.Cu")
 		(net "PAWL_12V")
 		(uuid "bd442393-1eaf-4199-8436-34b5d92a0b60")
+	)
+	(via
+		(at 177.4 68.8)
+		(size 0.6)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(net "PAWL_12V")
+		(uuid "c880f426-950e-4bef-bc6c-c7961d1b46aa")
 	)
 	(via
 		(at 177.5 66.2)
