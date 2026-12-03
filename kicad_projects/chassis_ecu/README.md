@@ -103,7 +103,8 @@ antenna keep-out, not used here) and the paired case holes H1/H2, H3/H4 overlap.
 - 3D model: vendor STEP is not redistributable; put `HCCPHPE24BKA90F.stp` in `lib/3d/` (git-ignored).
 - 4 ERC warnings: the SparkFun LSM6DSOX symbol types its strap pins bidirectional (benign).
 - Design stall current 20 A.  PP is read on this board
-  (Zombie `interface=CPC`).  Open: routing.
+  (Zombie `interface=CPC`).
+- Routed: 0 unconnected; DRC errors = the H1/H2, H3/H4 hole pairs only. Fit check in the real case pending.
 
 ## ESP32-S3 pin map
 | GPIO | Net | GPIO | Net |
