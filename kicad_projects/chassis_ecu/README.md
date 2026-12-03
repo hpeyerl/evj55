@@ -108,7 +108,7 @@ antenna keep-out, not used here) and the paired case holes H1/H2, H3/H4 overlap.
 ## ESP32-S3 pin map
 | GPIO | Net | GPIO | Net |
 |---|---|---|---|
-| IO0 | ESP_BOOT (JP4 pad) | IO11-14 | OPTO_IN1-4 (P_SENSE, BRAKE, WELD1, WELD2; active-low) |
+| IO0 | ESP_BOOT (JP4 pad) | IO14 / 13 / 12 / 11 | OPTO_IN1-4 (P_SENSE, BRAKE, WELD1, WELD2; active-low) |
 | IO1 | CP_LVL (ADC1) | IO39 | PAWL_INH (10k pull-down) |
 | IO2 | PP_SENSE (ADC1) | IO40 | CAN1_TXD |
 | IO4 / IO5 / IO10 | ANA1-3 (ADC1, J10) | IO21 | CAN1_RXD |

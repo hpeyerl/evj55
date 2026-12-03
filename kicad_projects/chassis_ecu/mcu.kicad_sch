@@ -3016,7 +3016,7 @@
 		)
 		(uuid "882df74b-d30f-52d9-85d3-f4cd1e52472f")
 	)
-	(text "ESP32-S3-WROOM-1-N4 (4 MB flash, no PSRAM; PCB antenna).  JLC-assembled (bottom GND pad).\n4 MB = 2 x ~1.9 MB OTA slots (min_spiffs).  -1-N8 is a drop-in if more flash is ever needed.\nSame pad pattern; the -1 footprint outline covers both.  Keep the antenna end clear of copper.\nStrapping: IO0 = BOOT (button), IO3 / IO45 / IO46 left unconnected.\nUSB: data only (native USB-Serial-JTAG).  VBUS feeds only the ESD part; the board\nruns from 12V, so bench programming needs the 12V supply.\nADC1 (IO1-10) for analog; ADC2 is unusable with WiFi.\nADC1: IO1 CP_LVL, IO2 PP_SENSE, IO4/5/10 ANA1-3 (J10), IO6 PAWL_IS, IO7 VSENSE_12V, IO8/9 AIN1/2.\nOpto inputs IO11-14 (active-low, RTC: deep-sleep wake capable), PAWL_INH IO39, LEDs IO17 / IO18, J10 GPIO IO35 / IO36.\nCAN1 TXD / RXD on IO40 / IO21: IO17 / IO18 glitch at power-up (datasheet table 2-2).  CAN1_RS IO37.\nADC1 effective range 0-2.9 V (12 dB attenuation).\nBOOT / RESET = solder-jumper pads (short with tweezers); USB auto-reset covers normal flashing.\nSpare (unconnected): IO38."
+	(text "ESP32-S3-WROOM-1-N4 (4 MB flash, no PSRAM; PCB antenna).  JLC-assembled (bottom GND pad).\n4 MB = 2 x ~1.9 MB OTA slots (min_spiffs).  -1-N8 is a drop-in if more flash is ever needed.\nSame pad pattern; the -1 footprint outline covers both.  Keep the antenna end clear of copper.\nStrapping: IO0 = BOOT (button), IO3 / IO45 / IO46 left unconnected.\nUSB: data only (native USB-Serial-JTAG).  VBUS feeds only the ESD part; the board\nruns from 12V, so bench programming needs the 12V supply.\nADC1 (IO1-10) for analog; ADC2 is unusable with WiFi.\nADC1: IO1 CP_LVL, IO2 PP_SENSE, IO4/5/10 ANA1-3 (J10), IO6 PAWL_IS, IO7 VSENSE_12V, IO8/9 AIN1/2.\nOpto inputs IO14-11 = OPTO_IN1-4 (active-low, RTC: deep-sleep wake capable), PAWL_INH IO39, LEDs IO17 / IO18, J10 GPIO IO35 / IO36.\nCAN1 TXD / RXD on IO40 / IO21: IO17 / IO18 glitch at power-up (datasheet table 2-2).  CAN1_RS IO37.\nADC1 effective range 0-2.9 V (12 dB attenuation).\nBOOT / RESET = solder-jumper pads (short with tweezers); USB auto-reset covers normal flashing.\nSpare (unconnected): IO38."
 		(exclude_from_sim no)
 		(at 20 15 0)
 		(effects
@@ -4460,7 +4460,7 @@
 			)
 		)
 	)
-	(global_label "OPTO_IN2"
+	(global_label "OPTO_IN3"
 		(shape passive)
 		(at 147.32 139.7 180)
 		(fields_autoplaced yes)
@@ -4621,7 +4621,7 @@
 			)
 		)
 	)
-	(global_label "OPTO_IN3"
+	(global_label "OPTO_IN2"
 		(shape passive)
 		(at 147.32 142.24 180)
 		(fields_autoplaced yes)
@@ -4713,7 +4713,7 @@
 			)
 		)
 	)
-	(global_label "OPTO_IN4"
+	(global_label "OPTO_IN1"
 		(shape passive)
 		(at 147.32 144.78 180)
 		(fields_autoplaced yes)
@@ -4966,7 +4966,7 @@
 			)
 		)
 	)
-	(global_label "OPTO_IN1"
+	(global_label "OPTO_IN4"
 		(shape passive)
 		(at 147.32 137.16 180)
 		(fields_autoplaced yes)

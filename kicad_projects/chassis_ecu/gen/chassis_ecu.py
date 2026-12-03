@@ -147,7 +147,7 @@ def build():
            'runs from 12V, so bench programming needs the 12V supply.\n'
            'ADC1 (IO1-10) for analog; ADC2 is unusable with WiFi.\n'
            'ADC1: IO1 CP_LVL, IO2 PP_SENSE, IO4/5/10 ANA1-3 (J10), IO6 PAWL_IS, IO7 VSENSE_12V, IO8/9 AIN1/2.\n'
-           'Opto inputs IO11-14 (active-low, RTC: deep-sleep wake capable), PAWL_INH IO39, LEDs IO17 / IO18, J10 GPIO IO35 / IO36.\n'
+           'Opto inputs IO14-11 = OPTO_IN1-4 (active-low, RTC: deep-sleep wake capable), PAWL_INH IO39, LEDs IO17 / IO18, J10 GPIO IO35 / IO36.\n'
            'CAN1 TXD / RXD on IO40 / IO21: IO17 / IO18 glitch at power-up (datasheet table 2-2).  CAN1_RS IO37.\n'
            'ADC1 effective range 0-2.9 V (12 dB attenuation).\n'
            'BOOT / RESET = solder-jumper pads (short with tweezers); USB auto-reset covers normal flashing.\n'
@@ -161,7 +161,7 @@ def build():
         'IO7': 'VSENSE_12V', 'IO8': 'AIN1_ADC', 'IO9': 'AIN2_ADC', 'IO10': 'ANA3', 'IO47': 'IMU_INT1',
         'IO35': 'EXP_GPIO1', 'IO36': 'EXP_GPIO2', 'IO21': 'CAN1_RXD', 'IO37': 'CAN1_RS',
         'IO15': 'I2C_SDA', 'IO16': 'I2C_SCL',
-        'IO11': 'OPTO_IN1', 'IO12': 'OPTO_IN2', 'IO13': 'OPTO_IN3', 'IO14': 'OPTO_IN4',
+        'IO14': 'OPTO_IN1', 'IO13': 'OPTO_IN2', 'IO12': 'OPTO_IN3', 'IO11': 'OPTO_IN4',
         'IO39': 'PAWL_INH', 'IO40': 'CAN1_TXD',
         'IO17': 'LED_STAT1', 'IO18': 'LED_STAT2',
         'IO41': 'CP_DUTY', 'IO42': 'CP_S2_OPEN', 'IO48': 'PAWL_DRV',
