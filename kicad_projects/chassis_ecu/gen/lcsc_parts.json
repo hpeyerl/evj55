@@ -95,6 +95,14 @@
   "stock": 451968,
   "type": "basic"
  },
+ "120k|R_0603_1608Metric": {
+  "desc": "-55℃~+155℃ 100mW 120kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface ",
+  "lcsc": "C25808",
+  "mfr": "0603WAF1203T5E",
+  "package": "0603",
+  "stock": 949969,
+  "type": "basic"
+ },
  "124k|R_0603_1608Metric": {
   "desc": "-55℃~+155℃ 100mW 124kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface ",
   "lcsc": "C22788",
@@ -223,6 +231,14 @@
   "stock": 119515,
   "type": "ext"
  },
+ "22k|R_0603_1608Metric": {
+  "desc": "22kOhm 1% 0603 thick film",
+  "lcsc": "C31850",
+  "mfr": "0603WAF2202T5E",
+  "package": "0603",
+  "stock": 680300,
+  "type": "basic"
+ },
  "22uF 10V X7R|C_1206_3216Metric": {
   "desc": "22uF 25V X5R ±10% 1206 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
   "lcsc": "C12891",
@@ -247,6 +263,14 @@
   "stock": 31273,
   "type": "ext"
  },
+ "27k|R_0603_1608Metric": {
+  "desc": "-55℃~+155℃ 100mW 27kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface M",
+  "lcsc": "C22967",
+  "mfr": "0603WAF2702T5E",
+  "package": "0603",
+  "stock": 614822,
+  "type": "basic"
+ },
  "2N7002": {
   "desc": "1 N-channel 115mA 2.5V 225mW 25pF 50pF 5pF 5Ω@10V 60V N-Channel ±20V SOT-23 MOSFETs ROHS",
   "lcsc": "C8545",
@@ -269,6 +293,14 @@
   "mfr": "CL10B332KB8NNNC",
   "package": "0603",
   "stock": 241569,
+  "type": "basic"
+ },
+ "300k|R_0603_1608Metric": {
+  "desc": "-55℃~+155℃ 100mW 300kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface ",
+  "lcsc": "C23024",
+  "mfr": "0603WAF3003T5E",
+  "package": "0603",
+  "stock": 594835,
   "type": "basic"
  },
  "301k|R_0603_1608Metric": {
@@ -303,6 +335,14 @@
   "stock": 4322885,
   "type": "basic"
  },
+ "4.7uF 50V X7R|C_1206_3216Metric": {
+  "desc": "4.7uF 50V X7R ±10% 1206 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+  "lcsc": "C29823",
+  "mfr": "1206B475K500NT",
+  "package": "1206",
+  "stock": 674144,
+  "type": "basic"
+ },
  "40MHz 12pF": {
   "desc": "12pF 40MHz Crystal Oscillator ±10ppm ±20ppm SMD3225-4P Crystals ROHS",
   "lcsc": "C655034",
@@ -327,6 +367,14 @@
   "stock": 96529,
   "type": "ext"
  },
+ "47k|R_0603_1608Metric": {
+  "desc": "-55℃~+155℃ 100mW 47kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface M",
+  "lcsc": "C25819",
+  "mfr": "0603WAF4702T5E",
+  "package": "0603",
+  "stock": 1993053,
+  "type": "basic"
+ },
  "47uF 63V|CP_Elec_6.3x7.7": {
   "desc": "-40℃~+105℃ 2000hrs@105℃ 47uF 6.3mm 63V 63mA@120Hz 7.7mm ±20% SMD,D6.3xL7.7mm Aluminum Elec",
   "lcsc": "C48971005",
@@ -343,6 +391,14 @@
   "stock": 23749760,
   "type": "basic"
  },
+ "56k|R_0603_1608Metric": {
+  "desc": "-55℃~+155℃ 100mW 56kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface M",
+  "lcsc": "C23206",
+  "mfr": "0603WAF5602T5E",
+  "package": "0603",
+  "stock": 875856,
+  "type": "basic"
+ },
  "57.6k|R_0603_1608Metric": {
   "desc": "-55℃~+155℃ 100mW 57.6kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface",
   "lcsc": "C23082",
@@ -350,6 +406,14 @@
   "package": "0603",
   "stock": 63846,
   "type": "ext"
+ },
+ "68k|R_0603_1608Metric": {
+  "desc": "-55℃~+155℃ 100mW 68kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface M",
+  "lcsc": "C23231",
+  "mfr": "0603WAF6802T5E",
+  "package": "0603",
+  "stock": 687888,
+  "type": "basic"
  },
  "ADS1115IDGS": {
   "desc": "-40℃~+125℃ 16 1LSB 2 2.048V 2V~5.5V 500nA 860Hz 8Hz、16Hz、32Hz、64Hz、128Hz、250Hz、475Hz、860Hz",
@@ -446,6 +510,14 @@
   "package": "0603",
   "stock": 3387894,
   "type": "ext"
+ },
+ "LED red|LED_0603_1608Metric": {
+  "desc": "-40℃~+85℃ 1.6mm x 0.8mm square LED 1.8V~2.4V 120° 20mA 300mcd 40mW 615nm~630nm 645nm Discr",
+  "lcsc": "C2286",
+  "mfr": "KT-0603R",
+  "package": "0603",
+  "stock": 7858146,
+  "type": "basic"
  },
  "LM5164DDAR": {
   "desc": "-40℃~+150℃@(TJ) 1 10.5uA 1A 1MHz 6V~100V Adjustable Buck Buck Built-in Yes SO-8-EP DC-DC C",
@@ -558,13 +630,5 @@
   "package": "SOT-23-6L",
   "stock": 32269,
   "type": "ext"
- },
- "22k|R_0603_1608Metric": {
-  "desc": "22kOhm 1% 0603 thick film",
-  "lcsc": "C31850",
-  "mfr": "0603WAF2202T5E",
-  "package": "0603",
-  "stock": 680300,
-  "type": "basic"
  }
 }

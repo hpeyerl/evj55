@@ -32,7 +32,9 @@ def mpn(key, m, pkg=None):
 for v, t in [('0R', '0Ω'), ('10R', '10Ω'), ('100R', '100Ω'), ('330R', '330Ω'), ('1k', '1kΩ'),
              ('4.7k', '4.7kΩ'), ('5.1k', '5.1kΩ'), ('10k', '10kΩ'), ('27.4k', '27.4kΩ'),
              ('45.3k', '45.3kΩ'), ('57.6k', '57.6kΩ'), ('100k', '100kΩ'), ('124k', '124kΩ'),
-             ('174k', '174kΩ'), ('200k', '200kΩ'), ('301k', '301kΩ'), ('1M', '1MΩ')]:
+             ('174k', '174kΩ'), ('200k', '200kΩ'), ('301k', '301kΩ'), ('1M', '1MΩ'),
+             ('300k', '300kΩ'), ('27k', '27kΩ'), ('120k', '120kΩ'), ('68k', '68kΩ'), ('47k', '47kΩ'),
+             ('56k', '56kΩ')]:
     res(v + '|R_0603_1608Metric', t, '0603')
 res('0R|R_0805_2012Metric', '0Ω', '0805')
 res('1.3k 1%|R_0805_2012Metric', '1.3kΩ', '0805')
@@ -49,6 +51,7 @@ for k, v, volt, d in [('100nF', '100nF', '50V', 'X7R'), ('100nF 50V', '100nF', '
 cap('220nF 50V|C_0805_2012Metric', '220nF', '0805', '50V', 'X7R')
 cap('22uF 10V X7R|C_1206_3216Metric', '22uF', '1206', '25V', 'X5R')
 cap('2.2uF 100V X7R|C_1210_3225Metric', '2.2uF', '1210', '100V', 'X7R')
+cap('4.7uF 50V X7R|C_1206_3216Metric', '4.7uF', '1206', '50V', 'X7R')
 SPECS['47uF 63V|CP_Elec_6.3x7.7'] = dict(sub='Aluminum Electrolytic Capacitors - SMD', desc=['47uF', '63V'],
                                       pkg_like='D6.3xL7.7')
 SPECS['470uF 35V|CP_Elec_10x10'] = dict(sub='Aluminum Electrolytic Capacitors - SMD', desc=['470uF', '35V'],
@@ -60,6 +63,7 @@ SPECS['2mR 3W|R_2512_6332Metric'] = dict(desc=['2mΩ'], pkg='2512',
 
 
 SPECS['LED green|LED_0603_1608Metric'] = dict(desc=['Green'], pkg='0603', sub='LED Indication - Discrete')
+SPECS['LED red|LED_0603_1608Metric'] = dict(mfr='KT-0603R', pkg='0603')
 for k, m in [('LM5164DDAR', 'LM5164DDAR'), ('FDD4685', 'FDD4685'), ('SMAJ24CA', 'SMAJ24CA'),
              ('BZT52C15', 'BZT52C15'), ('BAT54S', 'BAT54S%'), ('ESP32-S3-WROOM-1-N8', 'ESP32-S3-WROOM-1-N8'),
              ('ESP32-S3-WROOM-1U-N8', 'ESP32-S3-WROOM-1U-N8'), ('USBLC6-2SC6', 'USBLC6-2SC6'),

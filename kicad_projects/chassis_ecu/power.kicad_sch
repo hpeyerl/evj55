@@ -2570,7 +2570,7 @@
 		)
 		(uuid "f78d2b17-d9a6-57a8-998c-ead36a390b20")
 	)
-	(text "12V logic input (steady <= 15 V; TVS is for spikes) -> fuse -> SMAJ24CA bidirectional TVS -> P-FET reverse protection (same as the HAT)\n-> LM5164 buck, 3.3V 1A, 300 kHz, Type-3 ripple injection (datasheet SNVSAU4D 7.2.2).\nVOUT = 1.2 x (1 + 174k/100k) = 3.29 V.  RON = 3.3 x 2500 / 300 kHz = 27.4k.\nEN/UVLO: start 1.5 x (1 + 301k/100k) = 6.0 V, stop 5.6 V.\nL1: FNR6045S220MT 22uH, 2.2 A (LM5164 peak limit 1.75 A max), 116 mR, 6x6 shielded.\nRipple 0.46 A p-p at 40 V in.  Type 3: CA >= 525 pF -> 3.3 nF, RA 124k -> 16 mV (8 V) .. 25 mV (40 V) at FB.\nVSENSE_12V: 100k/10k divider (12 V -> 1.09 V), BAT54S clamp to the rails."
+	(text "12V logic input (steady <= 15 V; TVS is for spikes) -> fuse -> SMAJ24CA bidirectional TVS -> P-FET reverse protection (same as the HAT)\n-> LM5164 buck, 3.3V 1A, 300 kHz, Type-3 ripple injection (datasheet SNVSAU4D 7.2.2).\nVOUT = 1.2 x (1 + 120k/68k) = 3.32 V.  RON 27k (JLC basic): fsw = 3.3 x 2500 / 27k = 306 kHz.\nEN/UVLO: start 1.5 x (1 + 300k/100k) = 6.0 V, stop 5.6 V.\nL1: FNR6045S220MT 22uH, 2.2 A (LM5164 peak limit 1.75 A max), 116 mR, 6x6 shielded.\nRipple 0.46 A p-p at 40 V in.  Type 3: CA >= 525 pF -> 3.3 nF, RA 120k -> 17 mV (8 V) .. 26 mV (40 V) at FB.\nVSENSE_12V: 100k/10k divider (12 V -> 1.09 V), BAT54S clamp to the rails."
 		(exclude_from_sim no)
 		(at 20 15 0)
 		(effects
@@ -3865,7 +3865,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "124k"
+		(property "Value" "120k"
 			(at 269.24 93.98 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3910,7 +3910,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22788"
+		(property "LCSC" "C25808"
 			(at 264.16 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -3922,7 +3922,7 @@
 				(justify left)
 			)
 		)
-		(property "MPN" "0603WAF1243T5E"
+		(property "MPN" "0603WAF1203T5E"
 			(at 264.16 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -4151,7 +4151,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2.2uF 100V X7R"
+		(property "Value" "4.7uF 50V X7R"
 			(at 134.62 73.66 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4162,7 +4162,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
 			(at 129.54 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -4196,7 +4196,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C153036"
+		(property "LCSC" "C29823"
 			(at 129.54 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -4208,7 +4208,7 @@
 				(justify left)
 			)
 		)
-		(property "MPN" "FS32X225K101EGG"
+		(property "MPN" "1206B475K500NT"
 			(at 129.54 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -6068,7 +6068,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "301k"
+		(property "Value" "300k"
 			(at 179.07 73.66 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6113,7 +6113,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23026"
+		(property "LCSC" "C23024"
 			(at 182.88 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -6125,7 +6125,7 @@
 				(justify left)
 			)
 		)
-		(property "MPN" "0603WAF3013T5E"
+		(property "MPN" "0603WAF3003T5E"
 			(at 182.88 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -6174,7 +6174,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "27.4k"
+		(property "Value" "27k"
 			(at 201.93 86.36 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6219,7 +6219,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C843937"
+		(property "LCSC" "C22967"
 			(at 205.74 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -6231,7 +6231,7 @@
 				(justify left)
 			)
 		)
-		(property "MPN" "CRCW060327K4FKEA"
+		(property "MPN" "0603WAF2702T5E"
 			(at 205.74 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -6721,7 +6721,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2.2uF 100V X7R"
+		(property "Value" "4.7uF 50V X7R"
 			(at 157.48 73.66 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6732,7 +6732,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
 			(at 152.4 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -6766,7 +6766,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C153036"
+		(property "LCSC" "C29823"
 			(at 152.4 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -6778,7 +6778,7 @@
 				(justify left)
 			)
 		)
-		(property "MPN" "FS32X225K101EGG"
+		(property "MPN" "1206B475K500NT"
 			(at 152.4 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -7200,7 +7200,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "68k"
 			(at 241.3 121.92 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7245,7 +7245,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25803"
+		(property "LCSC" "C23231"
 			(at 236.22 120.65 0)
 			(hide yes)
 			(show_name no)
@@ -7257,7 +7257,7 @@
 				(justify left)
 			)
 		)
-		(property "MPN" "0603WAF1003T5E"
+		(property "MPN" "0603WAF6802T5E"
 			(at 236.22 120.65 0)
 			(hide yes)
 			(show_name no)
@@ -8398,7 +8398,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "174k"
+		(property "Value" "120k"
 			(at 222.25 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8443,7 +8443,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22890"
+		(property "LCSC" "C25808"
 			(at 226.06 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -8455,7 +8455,7 @@
 				(justify left)
 			)
 		)
-		(property "MPN" "0603WAF1743T5E"
+		(property "MPN" "0603WAF1203T5E"
 			(at 226.06 107.95 0)
 			(hide yes)
 			(show_name no)

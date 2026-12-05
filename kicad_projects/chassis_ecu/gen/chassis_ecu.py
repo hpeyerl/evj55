@@ -77,10 +77,10 @@ def build():
     s = b.sheet('Power', 'power.kicad_sch')
     s.note('12V logic input (steady <= 15 V; TVS is for spikes) -> fuse -> SMAJ24CA bidirectional TVS -> P-FET reverse protection (same as the HAT)\n'
            '-> LM5164 buck, 3.3V 1A, 300 kHz, Type-3 ripple injection (datasheet SNVSAU4D 7.2.2).\n'
-           'VOUT = 1.2 x (1 + 174k/100k) = 3.29 V.  RON = 3.3 x 2500 / 300 kHz = 27.4k.\n'
-           'EN/UVLO: start 1.5 x (1 + 301k/100k) = 6.0 V, stop 5.6 V.\n'
+           'VOUT = 1.2 x (1 + 120k/68k) = 3.32 V.  RON 27k (JLC basic): fsw = 3.3 x 2500 / 27k = 306 kHz.\n'
+           'EN/UVLO: start 1.5 x (1 + 300k/100k) = 6.0 V, stop 5.6 V.\n'
            'L1: FNR6045S220MT 22uH, 2.2 A (LM5164 peak limit 1.75 A max), 116 mR, 6x6 shielded.\n'
-           'Ripple 0.46 A p-p at 40 V in.  Type 3: CA >= 525 pF -> 3.3 nF, RA 124k -> 16 mV (8 V) .. 25 mV (40 V) at FB.\n'
+           'Ripple 0.46 A p-p at 40 V in.  Type 3: CA >= 525 pF -> 3.3 nF, RA 120k -> 17 mV (8 V) .. 26 mV (40 V) at FB.\n'
            'VSENSE_12V: 100k/10k divider (12 V -> 1.09 V), BAT54S clamp to the rails.',
            20, 15)
     s.paper = 'A3'
@@ -97,17 +97,17 @@ def build():
         'K', (96.52, y), 270)
     put(s, 'C1', 'Device:C_Polarized', '47uF 63V', {'1': '+12V_LOGIC', '2': 'GND'},
         'Capacitor_SMD:CP_Elec_6.3x7.7', '1', (114.3, y))
-    CV(s, 'C2', '2.2uF 100V X7R', '+12V_LOGIC', 'GND', (129.54, y), C1210)
-    CV(s, 'C3', '2.2uF 100V X7R', '+12V_LOGIC', 'GND', (152.4, y), C1210)
+    CV(s, 'C2', '4.7uF 50V X7R', '+12V_LOGIC', 'GND', (129.54, y), C1206)
+    CV(s, 'C3', '4.7uF 50V X7R', '+12V_LOGIC', 'GND', (152.4, y), C1206)
     flag(s, '#FLG01', '+12V_LOGIC', at=anchor('power:PWR_FLAG', '1', (170.18, y)))
 
     s.head('LM5164 buck, 3.3 V', 180.34, 48.26)
-    RV(s, 'R2', '301k', '+12V_LOGIC', 'BUCK_EN', (182.88, y))
+    RV(s, 'R2', '300k', '+12V_LOGIC', 'BUCK_EN', (182.88, y))
     RV(s, 'R3', '100k', 'BUCK_EN', 'GND', (182.88, y + 12.7))
     put(s, 'U1', 'Regulator_Switching:LM5164DDA', 'LM5164DDAR',
         {'GND': 'GND', 'EP': 'GND', 'VIN': '+12V_LOGIC', 'EN/UVLO': 'BUCK_EN', 'RON': 'BUCK_RON',
          'FB': 'BUCK_FB', 'BST': 'BUCK_BST', 'SW': 'BUCK_SW'}, '', 'VIN', (205.74, y), nc=['PGOOD'])
-    RV(s, 'R4', '27.4k', 'BUCK_RON', 'GND', (205.74, 78.74))
+    RV(s, 'R4', '27k', 'BUCK_RON', 'GND', (205.74, 78.74))
     CV(s, 'C4', '2.2nF 50V X7R', 'BUCK_BST', 'BUCK_SW', (246.38, 58.42))
     put(s, 'L1', 'Device:L', '22uH 2.2A', {'1': 'BUCK_SW', '2': '+3V3'}, 'Inductor_SMD:L_Changjiang_FNR6045S',
         '1', (259.08, 71.12), 90)
@@ -115,11 +115,11 @@ def build():
     CV(s, 'C8', '22uF 10V X7R', '+3V3', 'GND', (317.5, 76.2), C1206)
     s.add('C6', 'Device:C', '100pF', {'1': 'BUCK_RIP', '2': 'BUCK_FB'}, C0603,
           at=anchor('Device:C', '2', (246.38, 86.36), 180), rot=180)
-    RV(s, 'R5', '124k', 'BUCK_SW', 'BUCK_RIP', (264.16, 86.36))
+    RV(s, 'R5', '120k', 'BUCK_SW', 'BUCK_RIP', (264.16, 86.36))
     s.add('C5', 'Device:C', '3.3nF', {'1': 'BUCK_RIP', '2': '+3V3'}, C0603,
           at=anchor('Device:C', '1', (279.4, 99.06), 180), rot=180)
-    RV(s, 'R6', '174k', '+3V3', 'BUCK_FB', (226.06, 101.6))
-    RV(s, 'R7', '100k', 'BUCK_FB', 'GND', (236.22, 114.3))
+    RV(s, 'R6', '120k', '+3V3', 'BUCK_FB', (226.06, 101.6))
+    RV(s, 'R7', '68k', 'BUCK_FB', 'GND', (236.22, 114.3))
 
     s.head('12V sense for the ADC', 30.48, 96.52)
     s.tap('VSENSE_12V', 73.66, 116.84)
@@ -267,7 +267,7 @@ def status_led(s, rref, dref, net, anode, x, tap):
     if tap:
         s.tap(net, x - 7.62, 55.88)
     RV(s, rref, '1k', net, anode, (x, 55.88))
-    put(s, dref, 'Device:LED', 'LED green', {'A': anode, 'K': 'GND'}, 'LED_SMD:LED_0603_1608Metric',
+    put(s, dref, 'Device:LED', 'LED red', {'A': anode, 'K': 'GND'}, 'LED_SMD:LED_0603_1608Metric',
         'A', (x, 68.58), 90)
 
 
@@ -352,9 +352,9 @@ def j1772_sheet(b):
     s.note('Car-side pilot.  CP -> diode -> 2.74k to GND (state B, always) ; 1.3k via K1 to GND (state C).\n'
            'K1 = CPC1117N, form-B (CLOSED when unpowered): a dead board presents state C, so the EVSE delivers\n'
            'AC and Pin-B wakes the truck.  CP_S2_OPEN high = LED on = K1 open = state B (pause / stop).\n'
-           'CP read: 200k / 45.3k to 3V3 / 57.6k to GND maps CP -12..+12 V to 0.3..3.0 V (CP 0 V = 1.65 V),\n'
+           'CP read: 200k / 47k to 3V3 / 56k to GND maps CP -12..+12 V to 0.23..2.95 V (CP 0 V = 1.59 V),\n'
            'load on CP >= 200k.  TLV3201 vs 1.65 V, 1M hysteresis (~0.7 V at CP) -> CP_DUTY (MCPWM capture).\n'
-           'CP_SENSE -> 1k/1nF -> CP_LVL -> ESP32 ADC1 IO1: +12 / +9 / +6 V = 3.0 / 2.66 / 2.33 V (state A / B / C);\n'
+           'CP_SENSE -> 1k/1nF -> CP_LVL -> ESP32 ADC1 IO1: +12 / +9 / +6 V = 2.95 / 2.61 / 2.27 V (state A / B / C);\n'
            'ADC1 reads to 2.9 V, so state A reads as full scale.\n'
            'PP: this board owns PP (Zombie interface=CPC, plug state in 0x357).  1k pull-up to 3V3:\n'
            'open 3.3 V (ADC full scale), plug 150R ~0.43 V, latch pressed (150R+330R) ~1.07 V -> ESP32 ADC1 IO2.\n'
@@ -377,8 +377,8 @@ def j1772_sheet(b):
 
     s.head('CP read', 30.48, 91.44)
     R(s, 'R303', '200k', 'CP', 'CP_SENSE', at=(62.23, 106.68), rot=90)
-    R(s, 'R304', '45.3k', '+3V3', 'CP_SENSE', at=(73.66, 100.33))
-    R(s, 'R305', '57.6k', 'CP_SENSE', 'GND', at=(78.74, 113.03))
+    R(s, 'R304', '47k', '+3V3', 'CP_SENSE', at=(73.66, 100.33))
+    R(s, 'R305', '56k', 'CP_SENSE', 'GND', at=(78.74, 113.03))
     C(s, 'C300', '100pF', 'CP_SENSE', 'GND', at=(91.44, 113.03))
     R(s, 'R309', '1k', 'CP_SENSE', 'CP_LVL', at=(104.14, 113.03))
     C(s, 'C303', '1nF', 'CP_LVL', 'GND', at=(104.14, 133.35))

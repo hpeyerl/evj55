@@ -1962,7 +1962,7 @@
 		)
 		(uuid "5781d3e4-060f-573c-9c4b-0c1cb680c0e8")
 	)
-	(text "Car-side pilot.  CP -> diode -> 2.74k to GND (state B, always) ; 1.3k via K1 to GND (state C).\nK1 = CPC1117N, form-B (CLOSED when unpowered): a dead board presents state C, so the EVSE delivers\nAC and Pin-B wakes the truck.  CP_S2_OPEN high = LED on = K1 open = state B (pause / stop).\nCP read: 200k / 45.3k to 3V3 / 57.6k to GND maps CP -12..+12 V to 0.3..3.0 V (CP 0 V = 1.65 V),\nload on CP >= 200k.  TLV3201 vs 1.65 V, 1M hysteresis (~0.7 V at CP) -> CP_DUTY (MCPWM capture).\nCP_SENSE -> 1k/1nF -> CP_LVL -> ESP32 ADC1 IO1: +12 / +9 / +6 V = 3.0 / 2.66 / 2.33 V (state A / B / C);\nADC1 reads to 2.9 V, so state A reads as full scale.\nPP: this board owns PP (Zombie interface=CPC, plug state in 0x357).  1k pull-up to 3V3:\nopen 3.3 V (ADC full scale), plug 150R ~0.43 V, latch pressed (150R+330R) ~1.07 V -> ESP32 ADC1 IO2.\nD303 clamps PP_SENSE to the rails (PP shorted to 12 V)."
+	(text "Car-side pilot.  CP -> diode -> 2.74k to GND (state B, always) ; 1.3k via K1 to GND (state C).\nK1 = CPC1117N, form-B (CLOSED when unpowered): a dead board presents state C, so the EVSE delivers\nAC and Pin-B wakes the truck.  CP_S2_OPEN high = LED on = K1 open = state B (pause / stop).\nCP read: 200k / 47k to 3V3 / 56k to GND maps CP -12..+12 V to 0.23..2.95 V (CP 0 V = 1.59 V),\nload on CP >= 200k.  TLV3201 vs 1.65 V, 1M hysteresis (~0.7 V at CP) -> CP_DUTY (MCPWM capture).\nCP_SENSE -> 1k/1nF -> CP_LVL -> ESP32 ADC1 IO1: +12 / +9 / +6 V = 2.95 / 2.61 / 2.27 V (state A / B / C);\nADC1 reads to 2.9 V, so state A reads as full scale.\nPP: this board owns PP (Zombie interface=CPC, plug state in 0x357).  1k pull-up to 3V3:\nopen 3.3 V (ADC full scale), plug 150R ~0.43 V, latch pressed (150R+330R) ~1.07 V -> ESP32 ADC1 IO2.\nD303 clamps PP_SENSE to the rails (PP shorted to 12 V)."
 		(exclude_from_sim no)
 		(at 20 15 0)
 		(effects
@@ -3861,7 +3861,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "57.6k"
+		(property "Value" "56k"
 			(at 83.82 114.3 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3906,7 +3906,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23082"
+		(property "LCSC" "C23206"
 			(at 78.74 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -3918,7 +3918,7 @@
 				(justify left)
 			)
 		)
-		(property "MPN" "0603WAF5762T5E"
+		(property "MPN" "0603WAF5602T5E"
 			(at 78.74 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -4923,7 +4923,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "45.3k"
+		(property "Value" "47k"
 			(at 78.74 101.6 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4968,7 +4968,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23058"
+		(property "LCSC" "C25819"
 			(at 73.66 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -4980,7 +4980,7 @@
 				(justify left)
 			)
 		)
-		(property "MPN" "0603WAF4532T5E"
+		(property "MPN" "0603WAF4702T5E"
 			(at 73.66 100.33 0)
 			(hide yes)
 			(show_name no)
