@@ -2928,9 +2928,10 @@
 				)
 			)
 		)
-		(property "Description" "3v3"
+		(property "Description" ""
 			(at 3.4 7.82 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "cd6feb78-bdf7-481a-84ad-daac01144b57")
 			(effects
 				(font
@@ -20227,8 +20228,8 @@
 		(at 103 111)
 		(descr "Keystone THM Miniature Test Point 5000-5004, http://www.keyelco.com/product-pdf.cfm?p=1309")
 		(tags "Through Hole Mount Test Points")
-		(property "Reference" "TP1 - GND"
-			(at 2.2 -2.4 0)
+		(property "Reference" "TP1"
+			(at 0.6 -2.4 0)
 			(layer "F.SilkS")
 			(uuid "32f38f5a-545d-4a63-8c2e-a7d41dce94a8")
 			(effects
@@ -31579,6 +31580,17 @@
 			)
 		)
 	)
+	(gr_text "GND"
+		(at 106.6 108.6 0)
+		(layer "F.SilkS")
+		(uuid "53b0e161-64bb-4816-af12-0f4696b756d9")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
 	(gr_text "EVJ-55 Chassis-ECU"
 		(at 148.3 103 0)
 		(layer "F.SilkS")
@@ -31587,6 +31599,16 @@
 			(font
 				(size 1 1)
 				(thickness 0.18)
+			)
+		)
+	)
+	(gr_text "3v3"
+		(at 115 135 0)
+		(layer "F.SilkS")
+		(uuid "391acd7f-acf0-4dd5-a894-43543c886eb6")
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
 		)
 	)
@@ -38138,7 +38160,7 @@
 	(segment
 		(start 118.2 61)
 		(end 115.7 58.5)
-		(width 0.2)
+		(width 0.5)
 		(layer "F.Cu")
 		(net "VIN_12V")
 		(uuid "9bfdf54d-de57-4304-a815-2c8fc9645bf8")
@@ -38146,7 +38168,7 @@
 	(segment
 		(start 118.4 61)
 		(end 118.2 61)
-		(width 0.2)
+		(width 0.5)
 		(layer "F.Cu")
 		(net "VIN_12V")
 		(uuid "e9b8cc65-a452-4b91-b30f-b741c4ab0e51")
@@ -38160,41 +38182,41 @@
 		(uuid "12f0622b-851f-4b47-ae9e-8c7ca65729c1")
 	)
 	(segment
-		(start 126 59.4)
-		(end 121.4 64)
-		(width 0.2)
+		(start 126 59.65)
+		(end 121.53 64.12)
+		(width 0.5)
 		(layer "B.Cu")
 		(net "VIN_12V")
 		(uuid "06cdc67b-cdc9-40c9-be90-f002bff2d470")
 	)
 	(segment
-		(start 129.4 59.4)
-		(end 126 59.4)
-		(width 0.2)
+		(start 129.4 59.65)
+		(end 126 59.65)
+		(width 0.5)
 		(layer "B.Cu")
 		(net "VIN_12V")
 		(uuid "2cf18e29-6823-4c03-98a9-91a075b4e24c")
 	)
 	(segment
 		(start 130.8 64.025)
-		(end 130.8 60.8)
-		(width 0.2)
+		(end 130.8 61.05)
+		(width 0.5)
 		(layer "B.Cu")
 		(net "VIN_12V")
 		(uuid "58b4cb1a-38f5-4949-a2c4-cf4c7767d47a")
 	)
 	(segment
-		(start 130.8 60.8)
-		(end 129.4 59.4)
-		(width 0.2)
+		(start 130.8 61.05)
+		(end 129.4 59.65)
+		(width 0.5)
 		(layer "B.Cu")
 		(net "VIN_12V")
 		(uuid "65befa8b-ba18-4d84-8206-14477de5b2d0")
 	)
 	(segment
-		(start 121.4 64)
+		(start 121.53 64.12)
 		(end 118.4 61)
-		(width 0.2)
+		(width 0.5)
 		(layer "B.Cu")
 		(net "VIN_12V")
 		(uuid "89980856-f152-484e-a91e-c06469462d80")
@@ -38202,7 +38224,7 @@
 	(segment
 		(start 132.675 65.9)
 		(end 130.8 64.025)
-		(width 0.2)
+		(width 0.5)
 		(layer "B.Cu")
 		(net "VIN_12V")
 		(uuid "91a8420b-4904-4fa1-a0af-39c879ffb311")
