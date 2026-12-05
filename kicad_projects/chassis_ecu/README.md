@@ -53,6 +53,9 @@ RX 0x358).
 spikes. Coarse accuracy is fine. 12 V logic supply sensed on ADC1 as well.
 
 **IMU:** 6-axis accel + gyro on I2C, no magnetometer. The board mounts square to the vehicle axes.
+U41 axes (LSM6DSO DS12140 fig. 3, U41 at rot 0): +X = toward the right board edge (silk FWD arrow),
++Y = toward J20, +Z = out of the component side. Mounted component side up with the arrow forward,
+the raw axes are the vehicle frame (x forward, y left, z up); any other mounting = axis remap in firmware.
 
 **MCU / debug:** ESP32-S3 module with PCB antenna (plastic case). USB for programming (data only;
 the board runs from 12 V). UART header (DNP) as a fallback console. BOOT / RESET as jumper pads.

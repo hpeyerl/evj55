@@ -31392,6 +31392,36 @@
 			)
 		)
 	)
+	(gr_line
+		(start 143 108.5)
+		(end 151.5 108.5)
+		(stroke
+			(width 0.25)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "f666f031-8d33-478b-9e74-4f1ab3bee8a9")
+	)
+	(gr_line
+		(start 151.5 108.5)
+		(end 150.3 107.8)
+		(stroke
+			(width 0.25)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "4b995bcc-7a68-43a3-91a6-857a50a73e91")
+	)
+	(gr_line
+		(start 151.5 108.5)
+		(end 150.3 109.2)
+		(stroke
+			(width 0.25)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "25d61743-261a-4662-a2fd-9017ad028293")
+	)
 	(gr_arc
 		(start 100 53)
 		(mid 100.878679 50.878679)
@@ -31515,6 +31545,50 @@
 		)
 		(layer "Edge.Cuts")
 		(uuid "f4a33d36-2da7-4e4a-b5b8-263913f2676b")
+	)
+	(gr_text "(C) 2026 Herb Peyerl"
+		(at 148.3 104.8 0)
+		(layer "F.SilkS")
+		(uuid "db9e35ce-1830-48bc-be7b-a02319e2eea4")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "IMU +X, component side up"
+		(at 148.3 110.4 0)
+		(layer "F.SilkS")
+		(uuid "5f8873fe-1b0d-4a82-98e8-51677ff3186f")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "FWD"
+		(at 153.8 108.5 0)
+		(layer "F.SilkS")
+		(uuid "b6a40216-d2a7-42f0-83bf-4a386fa3b8cd")
+		(effects
+			(font
+				(size 0.9 0.9)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "EVJ-55 Chassis-ECU"
+		(at 148.3 103 0)
+		(layer "F.SilkS")
+		(uuid "09c352b4-2561-40e2-bb41-02d1325f4763")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.18)
+			)
+		)
 	)
 	(segment
 		(start 164.725 80.4)
@@ -39078,8 +39152,8 @@
 		(uuid "be759ab8-ee6d-4dc7-acdd-220cf1b4bd91")
 	)
 	(segment
-		(start 160.6 123)
-		(end 142.315 123)
+		(start 160.6 122.8)
+		(end 142.31 122.8)
 		(width 0.2)
 		(layer "F.Cu")
 		(net "OPTO_IN2")
