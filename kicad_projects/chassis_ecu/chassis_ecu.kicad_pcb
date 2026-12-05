@@ -31591,8 +31591,8 @@
 			)
 		)
 	)
-	(gr_text "EVJ-55 Chassis-ECU"
-		(at 148.3 103 0)
+	(gr_text "EVJ-55 Chassis-ECU v1.0"
+		(at 147.3 103 0)
 		(layer "F.SilkS")
 		(uuid "09c352b4-2561-40e2-bb41-02d1325f4763")
 		(effects
