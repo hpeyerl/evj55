@@ -87,6 +87,7 @@ antenna keep-out, not used here) and the paired case holes H1/H2, H3/H4 overlap.
   the concatenated parts start with a 4-byte split marker) and writes `gen/lcsc_parts.json`.
   Preference: in stock, JLC basic > preferred > extended.
 - `gen/bom.py` writes `chassis_ecu_bom_jlc.csv` (JLCPCB assembly format).
+- `gen/fab.py` writes `fab/`: gerber + drill zip, BOM and CPL (assembled parts only) for the JLC order.
 - U2 = ESP32-S3-WROOM-1-N4 (LCSC C2913197), JLC-assembled; 4 MB = 2 x ~1.9 MB OTA slots (min_spiffs).
   Not assembled by JLC: connectors (J20 = through-hole), BOOT/RESET jumper pads,
   solder jumpers, test points.
