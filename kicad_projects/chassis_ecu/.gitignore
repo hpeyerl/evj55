@@ -8,3 +8,4 @@ gen/lcsc_cache.json
 lib/3d/
 .history/
 ~*.lck
+_autosave-*
