@@ -64,7 +64,7 @@ SPECS['2mR 3W|R_2512_6332Metric'] = dict(desc=['2mΩ'], pkg='2512',
 
 SPECS['LED green|LED_0603_1608Metric'] = dict(desc=['Green'], pkg='0603', sub='LED Indication - Discrete')
 SPECS['LED red|LED_0603_1608Metric'] = dict(mfr='KT-0603R', pkg='0603')
-for k, m in [('LM5164DDAR', 'LM5164DDAR'), ('FDD4685', 'FDD4685'), ('SMAJ24CA', 'SMAJ24CA'),
+for k, m in [('BD733L5FP-CE2', 'BD733L5FP-CE2'), ('FDD4685', 'FDD4685'), ('SMAJ24CA', 'SMAJ24CA'),
              ('BZT52C15', 'BZT52C15'), ('BAT54S', 'BAT54S%'), ('ESP32-S3-WROOM-1-N8', 'ESP32-S3-WROOM-1-N8'),
              ('ESP32-S3-WROOM-1U-N8', 'ESP32-S3-WROOM-1U-N8'), ('USBLC6-2SC6', 'USBLC6-2SC6'),
              ('SN65HVD230', 'SN65HVD230DR'), ('NUP2105L', 'NUP2105L%'), ('MCP2518FD', 'MCP2518FD%QBB'),
@@ -73,7 +73,7 @@ for k, m in [('LM5164DDAR', 'LM5164DDAR'), ('FDD4685', 'FDD4685'), ('SMAJ24CA', 
              ('BTN8982TA', 'BTN8982TA%'), ('SMCJ22A', 'SMCJ22A'), ('SMAJ15CA', 'SMAJ15CA'),
              ('CPC1117N', 'CPC1117N%'), ('TLV3201AIDBV', 'TLV3201AIDBVR'), ('ADS1115IDGS', 'ADS1115IDGSR'),
              ('INA226AIDGSR', 'INA226AIDGSR'), ('40MHz 12pF', '7B040000M01'),
-             ('TYPE-C-31-M-12', 'TYPE-C-31-M-12'), ('22uH 2.2A', 'FNR6045S220MT'),
+             ('TYPE-C-31-M-12', 'TYPE-C-31-M-12'),
              ('1A 63V', '0466001.NRHF'), ('BSS84', 'LBSS84LT1G'), ('LSM6DSOX', 'LSM6DSOXTR'),
              ('MCP23017-E/SO', 'MCP23017-E/SO'), ('RESET', 'TS-1187A-B-A-B'), ('BOOT', 'TS-1187A-B-A-B')]:
     mpn(k, m)

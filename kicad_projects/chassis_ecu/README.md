@@ -24,7 +24,8 @@ brake / P-position inputs, 2 analog inputs, 6-axis IMU, one CAN bus. The EPB is 
 - Steady state <= 15 V (DC-DC fed, no alternator). Spikes from inductive kickback, wiring ring and
   terminal let-go (microseconds) must be clamped; no sustained overvoltage.
 - Reverse battery must not damage the logic side and must not blow the board fuse.
-- Starts at about 6 V (UVLO). 3.3 V rail >= 1 A (ESP32 + CAN + sensors, ~0.6 A peak estimate).
+- 3.3 V from a BD733L5FP LDO (45 V in, 500 mA, 6 uA Ib). ESP32 radio stays off in normal running
+  (LDO dissipation); OTA only on the bench or parked in a cool shop.
 - Low sleep current is wanted (an optional harness change feeds the board from permanent B+).
 
 **Opto inputs x4 (J20 B2-B5: P_SENSE, BRAKE, WELD1, WELD2):** 12V-active, opto-coupled (level shift
@@ -77,7 +78,7 @@ The script refuses to overwrite an existing board (`--force` discards it). From 
 Stackup: F.Cu signals / In1 GND plane / In2 +3V3 plane (PAWL_12V strip on In2 and B.Cu) / B.Cu
 signals. Every SMD GND and +3V3 pad has a via beside it to its plane.
 Net classes (kicad_pro): Motor = PAWL_12V, MOT_OUT (3 mm min; route as zones on 2-3 layers with
-via stitching - 20 A stall); Power = VIN_12V, VIN_F, +12V_LOGIC, +3V3, BUCK_SW, GND (0.5 mm,
+via stitching - 20 A stall); Power = VIN_12V, VIN_F, +12V_LOGIC, +3V3, GND (0.5 mm,
 0.8/0.4 vias); Default 0.2 mm for signals. Expected DRC items: U2 courtyard (on-board
 antenna keep-out, not used here) and the paired case holes H1/H2, H3/H4 overlap.
 

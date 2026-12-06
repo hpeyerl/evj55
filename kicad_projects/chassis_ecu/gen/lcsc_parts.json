@@ -95,14 +95,6 @@
   "stock": 451968,
   "type": "basic"
  },
- "120k|R_0603_1608Metric": {
-  "desc": "-55℃~+155℃ 100mW 120kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface ",
-  "lcsc": "C25808",
-  "mfr": "0603WAF1203T5E",
-  "package": "0603",
-  "stock": 949969,
-  "type": "basic"
- },
  "124k|R_0603_1608Metric": {
   "desc": "-55℃~+155℃ 100mW 124kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface ",
   "lcsc": "C22788",
@@ -183,14 +175,6 @@
   "stock": 3699382,
   "type": "basic"
  },
- "2.2nF 50V X7R|C_0603_1608Metric": {
-  "desc": "2.2nF 50V X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
-  "lcsc": "C1604",
-  "mfr": "0603B222K500NT",
-  "package": "0603",
-  "stock": 989882,
-  "type": "basic"
- },
  "2.2uF 100V X7R|C_1210_3225Metric": {
   "desc": "100V 2.2uF X7R ±10% 1210 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
   "lcsc": "C153036",
@@ -247,14 +231,6 @@
   "stock": 553006,
   "type": "basic"
  },
- "22uH 2.2A": {
-  "desc": "116mΩ 2.2A 22uH 2A Magnetic Shielded Inductor ±20% SMD,6x6mm Power Inductors ROHS",
-  "lcsc": "C168080",
-  "mfr": "FNR6045S220MT",
-  "package": "SMD,6x6mm",
-  "stock": 13972,
-  "type": "ext"
- },
  "27.4k|R_0603_1608Metric": {
   "desc": "-55℃~+155℃ 100mW 27.4kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface",
   "lcsc": "C843937",
@@ -262,14 +238,6 @@
   "package": "0603",
   "stock": 31273,
   "type": "ext"
- },
- "27k|R_0603_1608Metric": {
-  "desc": "-55℃~+155℃ 100mW 27kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface M",
-  "lcsc": "C22967",
-  "mfr": "0603WAF2702T5E",
-  "package": "0603",
-  "stock": 614822,
-  "type": "basic"
  },
  "2N7002": {
   "desc": "1 N-channel 115mA 2.5V 225mW 25pF 50pF 5pF 5Ω@10V 60V N-Channel ±20V SOT-23 MOSFETs ROHS",
@@ -286,22 +254,6 @@
   "package": "2512",
   "stock": 84565,
   "type": "ext"
- },
- "3.3nF|C_0603_1608Metric": {
-  "desc": "3.3nF 50V X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
-  "lcsc": "C1613",
-  "mfr": "CL10B332KB8NNNC",
-  "package": "0603",
-  "stock": 241569,
-  "type": "basic"
- },
- "300k|R_0603_1608Metric": {
-  "desc": "-55℃~+155℃ 100mW 300kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface ",
-  "lcsc": "C23024",
-  "mfr": "0603WAF3003T5E",
-  "package": "0603",
-  "stock": 594835,
-  "type": "basic"
  },
  "301k|R_0603_1608Metric": {
   "desc": "-55℃~+155℃ 100mW 301kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface ",
@@ -407,14 +359,6 @@
   "stock": 63846,
   "type": "ext"
  },
- "68k|R_0603_1608Metric": {
-  "desc": "-55℃~+155℃ 100mW 68kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface M",
-  "lcsc": "C23231",
-  "mfr": "0603WAF6802T5E",
-  "package": "0603",
-  "stock": 687888,
-  "type": "basic"
- },
  "ADS1115IDGS": {
   "desc": "-40℃~+125℃ 16 1LSB 2 2.048V 2V~5.5V 500nA 860Hz 8Hz、16Hz、32Hz、64Hz、128Hz、250Hz、475Hz、860Hz",
   "lcsc": "C37593",
@@ -438,6 +382,14 @@
   "package": "SOT-23",
   "stock": 1074536,
   "type": "pref"
+ },
+ "BD733L5FP-CE2": {
+  "desc": "-40℃~+125℃@(Ta) 1 3.3V 45V 500mA 63dB@(120Hz) 6uA 800mV@(200mA) Fixed Over Current Protect",
+  "lcsc": "C509724",
+  "mfr": "BD733L5FP-CE2",
+  "package": "TO-252",
+  "stock": 2857,
+  "type": "ext"
  },
  "BOOT": {
   "desc": "-30℃~+85℃ 1.5mm 1.6N 100,000 cycles 12V 5.1mm 5.1mm 50mA Gold No Round Button SPST Surface",
@@ -518,14 +470,6 @@
   "package": "0603",
   "stock": 7858146,
   "type": "basic"
- },
- "LM5164DDAR": {
-  "desc": "-40℃~+150℃@(TJ) 1 10.5uA 1A 1MHz 6V~100V Adjustable Buck Buck Built-in Yes SO-8-EP DC-DC C",
-  "lcsc": "C477928",
-  "mfr": "LM5164DDAR",
-  "package": "SO-8-EP",
-  "stock": 10908,
-  "type": "ext"
  },
  "LSM6DSOX": {
   "desc": "",
