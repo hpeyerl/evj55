@@ -2302,12 +2302,6 @@
 		(uuid "226882da-1b65-5698-9612-3e10f2eb0342")
 	)
 	(junction
-		(at 129.54 66.04)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "260552a4-9b80-5c6e-bff4-18d95d7ce593")
-	)
-	(junction
 		(at 88.9 66.04)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2447,16 +2441,6 @@
 	)
 	(wire
 		(pts
-			(xy 317.5 78.74) (xy 317.5 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3cb16714-a95c-56c2-b18b-2a2b1ded4550")
-	)
-	(wire
-		(pts
 			(xy 144.78 124.46) (xy 147.32 124.46)
 		)
 		(stroke
@@ -2577,16 +2561,6 @@
 	)
 	(wire
 		(pts
-			(xy 129.54 66.04) (xy 114.3 66.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7ab94c28-6c7e-57d3-8d7b-bf164e737956")
-	)
-	(wire
-		(pts
 			(xy 88.9 119.38) (xy 88.9 116.84)
 		)
 		(stroke
@@ -2597,13 +2571,13 @@
 	)
 	(wire
 		(pts
-			(xy 129.54 68.58) (xy 129.54 66.04)
+			(xy 152.4 66.04) (xy 114.3 66.04)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "845a2853-b5b9-574a-9c9c-47cfc426da2d")
+		(uuid "828eea59-7413-56b7-983e-778315d9e18f")
 	)
 	(wire
 		(pts
@@ -2674,16 +2648,6 @@
 			(type default)
 		)
 		(uuid "9df03f85-8ceb-5fe6-999f-810e93d3167e")
-	)
-	(wire
-		(pts
-			(xy 129.54 76.2) (xy 129.54 78.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a539f65e-5a85-5321-b7c7-eb22a690ec26")
 	)
 	(wire
 		(pts
@@ -2877,16 +2841,6 @@
 	)
 	(wire
 		(pts
-			(xy 317.5 86.36) (xy 317.5 88.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f396e58f-4e06-57c1-a1e7-290d849eba68")
-	)
-	(wire
-		(pts
 			(xy 80.01 74.93) (xy 77.47 74.93)
 		)
 		(stroke
@@ -2927,16 +2881,6 @@
 	)
 	(wire
 		(pts
-			(xy 152.4 66.04) (xy 129.54 66.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fdb4748c-0bc8-5c8d-9bff-3ab32cb72398")
-	)
-	(wire
-		(pts
 			(xy 114.3 66.04) (xy 96.52 66.04)
 		)
 		(stroke
@@ -2966,7 +2910,7 @@
 		(uuid "a7ae1eec-582f-5b86-8643-9dc41b0b83b8")
 	)
 	(label "+12V_LOGIC"
-		(at 171.45 66.04 0)
+		(at 115.57 66.04 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3127,264 +3071,6 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 317.5 88.9 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "088215c8-659a-5786-9a97-1f9c30cb14a4")
-		(property "Reference" "#PWR011"
-			(at 317.5 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 317.5 92.71 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 317.5 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 317.5 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 317.5 88.9 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a9f65b12-6ff4-5214-8db3-60ed09cc4773")
-		)
-		(instances
-			(project "chassis_ecu"
-				(path "/fd25475b-2097-5b65-9996-70dc977a2af5/9717b866-0949-5778-9ac5-4cfe8c76caee"
-					(reference "#PWR011")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 129.54 72.39 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "17b2aee2-ea38-5064-86e2-04d4ccbb5e78")
-		(property "Reference" "C2"
-			(at 134.62 71.12 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "4.7uF 50V X7R"
-			(at 134.62 73.66 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
-			(at 129.54 72.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Datasheet" ""
-			(at 129.54 72.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Description" ""
-			(at 129.54 72.39 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C29823"
-			(at 129.54 72.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "MPN" "1206B475K500NT"
-			(at 129.54 72.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "1"
-			(uuid "041b39ec-3d99-5163-8e25-b2390f039799")
-		)
-		(pin "2"
-			(uuid "92d22a64-346f-5a1d-8c98-1caa4db18bb3")
-		)
-		(instances
-			(project "chassis_ecu"
-				(path "/fd25475b-2097-5b65-9996-70dc977a2af5/9717b866-0949-5778-9ac5-4cfe8c76caee"
-					(reference "C2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 317.5 76.2 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "202676ed-23d7-5d36-b377-44f8b1326b15")
-		(property "Reference" "#PWR010"
-			(at 317.5 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 317.5 71.12 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 317.5 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 317.5 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 317.5 76.2 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c3190a14-3090-570f-a9bd-d6f02f939e3b")
-		)
-		(instances
-			(project "chassis_ecu"
-				(path "/fd25475b-2097-5b65-9996-70dc977a2af5/9717b866-0949-5778-9ac5-4cfe8c76caee"
-					(reference "#PWR010")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
 		(at 88.9 129.54 0)
 		(unit 1)
 		(body_style 1)
@@ -3394,7 +3080,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "25f78ebf-92cb-5f84-8229-983018204b6c")
-		(property "Reference" "#PWR012"
+		(property "Reference" "#PWR009"
 			(at 88.9 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -3453,7 +3139,7 @@
 		(instances
 			(project "chassis_ecu"
 				(path "/fd25475b-2097-5b65-9996-70dc977a2af5/9717b866-0949-5778-9ac5-4cfe8c76caee"
-					(reference "#PWR012")
+					(reference "#PWR009")
 					(unit 1)
 				)
 			)
@@ -3470,7 +3156,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2742389a-26c1-5e31-9a07-1a5e5ae58c42")
-		(property "Reference" "#PWR007"
+		(property "Reference" "#PWR006"
 			(at 228.6 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -3529,7 +3215,7 @@
 		(instances
 			(project "chassis_ecu"
 				(path "/fd25475b-2097-5b65-9996-70dc977a2af5/9717b866-0949-5778-9ac5-4cfe8c76caee"
-					(reference "#PWR007")
+					(reference "#PWR006")
 					(unit 1)
 				)
 			)
@@ -3546,7 +3232,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2cffff54-0c9c-51ed-ad53-f1ce94168c63")
-		(property "Reference" "#PWR006"
+		(property "Reference" "#PWR005"
 			(at 215.9 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -3605,83 +3291,7 @@
 		(instances
 			(project "chassis_ecu"
 				(path "/fd25475b-2097-5b65-9996-70dc977a2af5/9717b866-0949-5778-9ac5-4cfe8c76caee"
-					(reference "#PWR006")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 129.54 78.74 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "335f35ba-60ac-512c-b563-5b655e909da7")
-		(property "Reference" "#PWR004"
-			(at 129.54 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 129.54 82.55 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 129.54 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 129.54 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 129.54 78.74 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "9cb5a37a-7a72-5ca4-a477-2520de24432a")
-		)
-		(instances
-			(project "chassis_ecu"
-				(path "/fd25475b-2097-5b65-9996-70dc977a2af5/9717b866-0949-5778-9ac5-4cfe8c76caee"
-					(reference "#PWR004")
+					(reference "#PWR005")
 					(unit 1)
 				)
 			)
@@ -3850,7 +3460,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4ba8ff39-75af-5160-b163-5d95819cdd95")
-		(property "Reference" "#PWR017"
+		(property "Reference" "#PWR014"
 			(at 58.42 157.48 0)
 			(hide yes)
 			(show_name no)
@@ -3909,7 +3519,7 @@
 		(instances
 			(project "chassis_ecu"
 				(path "/fd25475b-2097-5b65-9996-70dc977a2af5/9717b866-0949-5778-9ac5-4cfe8c76caee"
-					(reference "#PWR017")
+					(reference "#PWR014")
 					(unit 1)
 				)
 			)
@@ -4293,7 +3903,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6bdf6a4c-396d-51a4-9c2c-acf8268ea917")
-		(property "Reference" "#PWR015"
+		(property "Reference" "#PWR012"
 			(at 149.86 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -4352,7 +3962,7 @@
 		(instances
 			(project "chassis_ecu"
 				(path "/fd25475b-2097-5b65-9996-70dc977a2af5/9717b866-0949-5778-9ac5-4cfe8c76caee"
-					(reference "#PWR015")
+					(reference "#PWR012")
 					(unit 1)
 				)
 			)
@@ -4575,7 +4185,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "708738dc-7eb8-5e65-96f5-3ae5238b6d6e")
-		(property "Reference" "#PWR009"
+		(property "Reference" "#PWR008"
 			(at 297.18 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -4634,7 +4244,7 @@
 		(instances
 			(project "chassis_ecu"
 				(path "/fd25475b-2097-5b65-9996-70dc977a2af5/9717b866-0949-5778-9ac5-4cfe8c76caee"
-					(reference "#PWR009")
+					(reference "#PWR008")
 					(unit 1)
 				)
 			)
@@ -4935,7 +4545,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "81c6da23-613e-5163-ae0f-f88e835e5d13")
-		(property "Reference" "#PWR016"
+		(property "Reference" "#PWR013"
 			(at 101.6 157.48 0)
 			(hide yes)
 			(show_name no)
@@ -4994,7 +4604,7 @@
 		(instances
 			(project "chassis_ecu"
 				(path "/fd25475b-2097-5b65-9996-70dc977a2af5/9717b866-0949-5778-9ac5-4cfe8c76caee"
-					(reference "#PWR016")
+					(reference "#PWR013")
 					(unit 1)
 				)
 			)
@@ -5336,7 +4946,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "cae3d328-39d4-5b30-b04f-e8af4f19aa0b")
-		(property "Reference" "#PWR005"
+		(property "Reference" "#PWR004"
 			(at 152.4 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -5395,7 +5005,7 @@
 		(instances
 			(project "chassis_ecu"
 				(path "/fd25475b-2097-5b65-9996-70dc977a2af5/9717b866-0949-5778-9ac5-4cfe8c76caee"
-					(reference "#PWR005")
+					(reference "#PWR004")
 					(unit 1)
 				)
 			)
@@ -5502,112 +5112,6 @@
 			(project "chassis_ecu"
 				(path "/fd25475b-2097-5b65-9996-70dc977a2af5/9717b866-0949-5778-9ac5-4cfe8c76caee"
 					(reference "C7")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 317.5 82.55 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "d00c0419-e8d4-5b9e-9dac-7d0e54555293")
-		(property "Reference" "C8"
-			(at 322.58 81.28 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "22uF 10V X7R"
-			(at 322.58 83.82 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
-			(at 317.5 82.55 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Datasheet" ""
-			(at 317.5 82.55 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Description" ""
-			(at 317.5 82.55 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C12891"
-			(at 317.5 82.55 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "MPN" "CL31A226KAHNNNE"
-			(at 317.5 82.55 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "1"
-			(uuid "ab5ee5c7-70f0-57b7-b632-da6936d3736a")
-		)
-		(pin "2"
-			(uuid "0ac8a8dd-2285-5ed3-9b62-3ef1935e00c1")
-		)
-		(instances
-			(project "chassis_ecu"
-				(path "/fd25475b-2097-5b65-9996-70dc977a2af5/9717b866-0949-5778-9ac5-4cfe8c76caee"
-					(reference "C8")
 					(unit 1)
 				)
 			)
@@ -5730,7 +5234,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d8d9f816-5b4a-5f97-9b25-2cfcecfdc145")
-		(property "Reference" "#PWR008"
+		(property "Reference" "#PWR007"
 			(at 297.18 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -5789,7 +5293,7 @@
 		(instances
 			(project "chassis_ecu"
 				(path "/fd25475b-2097-5b65-9996-70dc977a2af5/9717b866-0949-5778-9ac5-4cfe8c76caee"
-					(reference "#PWR008")
+					(reference "#PWR007")
 					(unit 1)
 				)
 			)
@@ -5912,7 +5416,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e750fd47-1589-5539-9b58-c48254d66b6f")
-		(property "Reference" "#PWR014"
+		(property "Reference" "#PWR011"
 			(at 124.46 127 0)
 			(hide yes)
 			(show_name no)
@@ -5971,7 +5475,7 @@
 		(instances
 			(project "chassis_ecu"
 				(path "/fd25475b-2097-5b65-9996-70dc977a2af5/9717b866-0949-5778-9ac5-4cfe8c76caee"
-					(reference "#PWR014")
+					(reference "#PWR011")
 					(unit 1)
 				)
 			)
@@ -6094,7 +5598,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "fecbba43-bc2c-5db4-97d6-665489e61f7f")
-		(property "Reference" "#PWR013"
+		(property "Reference" "#PWR010"
 			(at 109.22 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -6153,7 +5657,7 @@
 		(instances
 			(project "chassis_ecu"
 				(path "/fd25475b-2097-5b65-9996-70dc977a2af5/9717b866-0949-5778-9ac5-4cfe8c76caee"
-					(reference "#PWR013")
+					(reference "#PWR010")
 					(unit 1)
 				)
 			)

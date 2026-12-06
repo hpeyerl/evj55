@@ -95,7 +95,6 @@ def build():
         'K', (96.52, y), 270)
     put(s, 'C1', 'Device:C_Polarized', '47uF 63V', {'1': '+12V_LOGIC', '2': 'GND'},
         'Capacitor_SMD:CP_Elec_6.3x7.7', '1', (114.3, y))
-    CV(s, 'C2', '4.7uF 50V X7R', '+12V_LOGIC', 'GND', (129.54, y), C1206)
     CV(s, 'C3', '4.7uF 50V X7R', '+12V_LOGIC', 'GND', (152.4, y), C1206)
     flag(s, '#FLG01', '+12V_LOGIC', at=anchor('power:PWR_FLAG', '1', (170.18, y)))
 
@@ -103,7 +102,6 @@ def build():
     put(s, 'U1', 'Regulator_Linear:BD33FC0FP', 'BD733L5FP-CE2',
         {'VCC': '+12V_LOGIC', 'GND': 'GND', 'VO': '+3V3'}, 'Package_TO_SOT_SMD:TO-252-2', 'VCC', (205.74, y))
     CV(s, 'C7', '22uF 10V X7R', '+3V3', 'GND', (297.18, 76.2), C1206)
-    CV(s, 'C8', '22uF 10V X7R', '+3V3', 'GND', (317.5, 76.2), C1206)
 
     s.head('12V sense for the ADC', 30.48, 96.52)
     s.tap('VSENSE_12V', 73.66, 116.84)
