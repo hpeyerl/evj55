@@ -90,7 +90,7 @@ def footprint():
     o.append('\t(fp_text user "BOARD EDGE; notch 2.0x2.2 -> Edge.Cuts" (at %.3f %.3f 0) (layer "Dwgs.User")'
          ' (effects (font (size 0.8 0.8) (thickness 0.1))))' % (CX, EDGE_Y + 1.2))
     o.append('\t(model "${KIPRJMOD}/lib/3d/HCCPHPE24BKA90F.stp"'
-         ' (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))')
+         ' (offset (xyz -12.475 -34.3 11.0)) (scale (xyz 1 1 1)) (rotate (xyz 90 180 270)))')
     o.append(')')
     return '\n'.join(o) + '\n'
 

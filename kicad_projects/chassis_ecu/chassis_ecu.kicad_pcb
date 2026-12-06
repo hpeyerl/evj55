@@ -9942,13 +9942,13 @@
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/lib/3d/HCCPHPE24BKA90F.stp"
 			(offset
-				(xyz 0 0 0)
+				(xyz -12.475 -34.3 11)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 0)
+				(xyz 90 180 270)
 			)
 		)
 	)
