@@ -65,7 +65,7 @@ Expansion header J10 (DNP): I2C, 3 raw ADC1, 2 GPIO.
 **Mechanical / manufacture:**
 - PCB 82 x 101 mm in the case; J20 centred on an 82 mm edge.
 - Case height 33 mm only over the third nearest J20: tall parts go there.
-- JLC assembly with LCSC parts; J20 and test points are hand-soldered.
+- JLC Economic assembly with LCSC parts; J20, test points, U2, U24 and U41 are hand-soldered.
 - A labelled GND test point for scope / logic-analyser clips.
 - Automotive: conformal coat.
 
@@ -89,10 +89,12 @@ antenna keep-out, not used here) and the paired case holes H1/H2, H3/H4 overlap.
   Preference: in stock, JLC basic > preferred > extended.
 - `gen/bom.py` writes `fab/chassis_ecu_bom_jlc.csv` (JLCPCB assembly format).
 - `gen/fab.py` writes `fab/`: gerber + drill zip, BOM and CPL (assembled parts only) for the JLC order.
-- U2 = ESP32-S3-WROOM-1-N4 (LCSC C2913197), JLC-assembled; 4 MB = 2 x ~1.9 MB OTA slots (min_spiffs).
+- U2 = ESP32-S3-WROOM-1-N4 (LCSC C2913197); 4 MB = 2 x ~1.9 MB OTA slots (min_spiffs).
   Not assembled by JLC: connectors (J20 = through-hole), BOOT/RESET jumper pads,
-  solder jumpers, test points.
-- 55 BOM lines, 117 placements. Low JLC stock (< 5000) on the
+  solder jumpers, test points, and U2 / U41 (Economic: Standard-only parts) and U24.
+  v1.0 order (tag chassis_ecu-v1.0): JLC Economic PCBA x2; U2, U24, U41 bought separately, fitted by hand
+  (U41 LGA and U2 GND pad: hot air / hot plate).
+- 47 BOM lines, 105 placements. Low JLC stock (< 5000) on the
   BTN8982TA, CPC1117N, FDD4685, LSM6DSOX, SMCJ22A, TLV3201 - recheck at order time.
 
 ## Status
