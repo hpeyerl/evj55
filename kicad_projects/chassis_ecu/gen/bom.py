@@ -1,4 +1,4 @@
-"""Write a JLCPCB assembly BOM (../chassis_ecu_bom_jlc.csv) from the definition.
+"""Write a JLCPCB assembly BOM (../fab/chassis_ecu_bom_jlc.csv) from the definition.
 
 Columns: Comment, Designator, Footprint, LCSC.  Excludes DNP parts, power flags,
 test points, solder jumpers and parts marked JLC = hand-solder.
@@ -9,7 +9,7 @@ import os
 
 import chassis_ecu
 
-OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'chassis_ecu_bom_jlc.csv')
+OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'fab', 'chassis_ecu_bom_jlc.csv')
 
 
 def main():
