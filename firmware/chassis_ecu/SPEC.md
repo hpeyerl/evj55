@@ -36,9 +36,13 @@ circuit values: that README. This file = what the firmware does. TBD = not decid
 |---|---|---|
 | 0x357 | TX, 200 ms | Zombie CPC (interface=CPC). B0 IsoStop, B1-2 AC limit A (LE), B3 status (0x03 = ready to charge, 0x07 = error, other non-zero = plugged), B4 plug (0 none, 2 inserted, 3 error), B5 lock. |
 | 0x358 | RX, 400 ms | Zombie CPC. B0 0x01 = allow charge, 0x02 = stop. |
-| TBD | RX | Zombie `canmap` frame: `dir` (-1 R, 0 N, 1 D, 2 P), `speed` (motor rpm). |
-| TBD | TX | chassis_ecu status: pawl state + faults, P_SENSE, BRAKE, WELD1 / 2, J1772 state, AIN1 / 2, 12 V, IMU. |
+| 0x510 | RX | Zombie canmap (VCU1): `speed` B0-1 (motor rpm, signed), `dir` B2 (signed: -1 R, 0 N, 1 D, 2 P). |
+| 0x530 | TX, 100 ms | chassis_ecu status: pawl state, fault code, P_SENSE, BRAKE, WELD1 / 2, J1772 state, PP state, station A. |
+| 0x531 | TX, 500 ms | chassis_ecu analog: 12 V, AIN1, AIN2, pawl current. |
 
+- Zombie CAN maps (single list for all consumers): `evj55-dashboard/zombie_can_map.txt`. The board
+  needs nothing new there: 0x510 already carries `speed` and `dir`.
+- 0x530 / 0x531: no use found in the repos (0x521-0x528 = ISA shunt). Confirm with a candump of CAN1.
 - Zombie keeps the last 0x357 status if the board goes silent (no timeout in `CPC.cpp`): send
   status != 0x03 before any planned reset or OTA.
 
@@ -51,15 +55,27 @@ Actuator turns one way only: P -> other positions -> P. Only P is sensed (P_SENS
 | RELEASING | on | P_SENSE clears -> dwell TBD ms -> RELEASED; timeout -> FAULT |
 | RELEASED | off | `dir` == P and speed ~0 -> ENGAGING |
 | ENGAGING | on | P_SENSE set -> PARKED; timeout -> FAULT |
-| FAULT | off | latched; cleared by TBD |
+| FAULT | off | see faults below |
 
 - Boot: P_SENSE set -> PARKED; clear -> RELEASED (never move at boot).
-- Never leave P on a fault or on lost CAN. Lost `dir` frame (timeout TBD) while RELEASED: no
-  automatic engage (TBD: engage at speed ~0?).
-- Stall: current plateau / over-threshold during a move -> stop -> FAULT. Threshold TBD (stall
-  current not measured; IS ratio varies per chip).
-- Speed ~0 threshold: TBD rpm.
-- Timeouts: TBD (measure the actuator's full-cycle time).
+- Never leave P on a fault or on lost CAN.
+- Stopped: |`speed`| <= 220 rpm (= 3 km/h in high range with the dashboard's placeholder
+  0.0085 mph/rpm; low range is slower at the same rpm). Recalibrate with the dashboard's ratio.
+- Starting values, to tune on the truck:
+  - move timeout 5 s (ENGAGING / RELEASING)
+  - release dwell 150 ms after P_SENSE clears
+  - stall: PAWL_IS > 0.75 V (~15 A at the typical IS ratio) for 200 ms, ignored for the first
+    300 ms of a move (inrush)
+  - 0x510 lost: 500 ms
+
+| Fault | Action | Clears |
+|---|---|---|
+| Move timeout | motor off | next shift request (`dir` changes) |
+| Stall | motor off | next shift request, after 2 s |
+| P_SENSE set while RELEASED, no move | none (state -> PARKED) | - |
+| P_SENSE clears while PARKED, no move | flag only | P_SENSE set again |
+| 0x510 lost | no new moves | 0x510 back |
+| 2 faults in a row on one request | motor off, latched | power cycle |
 
 ## J1772 (car side, never generates the pilot)
 - CP state from CP_LVL sampled in the high phase: A / B / C bands; no pilot / -12 V = no EVSE.
@@ -77,11 +93,10 @@ Actuator turns one way only: P -> other positions -> P. Only P is sensed (P_SENS
   contactor state); TBD who compares.
 
 ## Radio
-- Wi-Fi / BT off in normal running (LDO dissipation). OTA: on request only (TBD trigger: CAN
-  command or a boot-time input), parked / bench.
+- Wi-Fi / BT off in normal running (LDO dissipation).
+- OTA enabled only while PARKED and plugged in (PP inserted, CP state B or C). Wi-Fi off again on
+  leaving either. Before flashing: drop 0x357 status 0x03.
 
 ## Open (TBD)
-- CAN IDs for the canmap frame and the status frame (check free IDs on CAN1).
-- Pawl timeouts, dwell, stall threshold, speed ~0 threshold, fault clear.
-- OTA trigger.
 - IMU use (logging / tilt for park?).
+- Fault clearing per fault type (table above is a starting point).
