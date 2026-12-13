@@ -85,8 +85,8 @@ Actuator turns one way only: P -> other positions -> P. Only P is sensed (P_SENS
 - PP bands (mV): < 750 plug, < 1600 latch pressed, >= 2500 open, between = error.
 - S2 (CP_S2_OPEN):
   - Closed (state C) by default, same as unpowered.
-  - Open (state B) while the last 0x358 said stop, or the latch button is pressed.
-  - 0x358 silent for 1.5 s (Zombie asleep): back to closed.
+  - Open (state B) after 0x358 says stop (held, through Zombie and board sleep, until 0x358
+    allows or the plug comes out), or while the latch button is pressed.
 - 0x357 every 200 ms. Status 0x03 only with: plug in, latch not pressed, S2 closed, PWM, CP state
   C, limit > 0. Plug in otherwise: 0x01. CP or PP error: 0x07. Unplugged: 0x00.
 - Code: `src/j1772.cpp` (host tests in `test/test_j1772`).
@@ -106,8 +106,16 @@ Actuator turns one way only: P -> other positions -> P. Only P is sensed (P_SENS
 
 ## Power
 - Fed from permanent B+ (J20 A2): stays up with the truck asleep, holds state B after a finished
-  charge. Deep sleep: TBD (wake on CAN RX IO21, PP IO2, opto IO11-14; IO42 held high through
-  sleep if S2 is open).
+  charge.
+- Deep sleep (`src/sleep.cpp`) when: no CAN frame received for 30 s, pawl not moving, Wi-Fi off,
+  latch not pressed.
+  - Held through sleep: motor off, CAN transceiver standby (RS high), S2 level, LEDs off.
+  - Wake: CAN RX low (bus activity, IO21) or PP change (IO2: wake on plug if unplugged, on unplug
+    if plugged). Opto inputs are not wake sources (P_SENSE stays active while parked).
+  - The Zombie-stop latch survives sleep (RTC memory), so S2 stays open across wakes; it clears
+    on 0x358 allow or unplug. A latched pawl fault does not survive (a wake = power cycle).
+  - To verify on the bench: SN65HVD230 receiver active in standby (needed for the CAN wake);
+    a short CAN frame triggers the IO21 level wake; sleep current.
 
 ## Open (TBD)
 - IMU use (logging / tilt for park?).

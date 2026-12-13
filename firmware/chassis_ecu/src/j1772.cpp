@@ -1,8 +1,9 @@
 // J1772 car side.  See j1772.h and SPEC.md "J1772".
 //
 // S2 (form-B, closed = state C) is closed by default, as on an unpowered board.  It opens
-// (state B) when the Zombie says stop or the plug latch button is pressed.  Status 0x03 (the
-// only value the Zombie charges on) needs plug in, PWM, state C seen by us, S2 closed.
+// (state B) when the Zombie says stop (held until it allows or the plug comes out) or the
+// plug latch button is pressed.  Status 0x03 (the only value the Zombie charges on) needs
+// plug in, PWM, state C seen by us, S2 closed.
 #include <string.h>
 #include "j1772.h"
 
@@ -65,14 +66,16 @@ j1772_step(struct j1772 *j, const struct j1772_in *in)
 		j->t_zombie = in->now ? in->now : 1;
 		j->zombie_stop = in->zombie_cmd == 0x02;
 	}
-	// Zombie asleep / silent: behave like an unpowered board (S2 closed)
-	if (j->t_zombie != 0 && in->now - j->t_zombie >= ZOMBIE_TIMEOUT_MS) {
+	if (j->t_zombie != 0 && in->now - j->t_zombie >= ZOMBIE_TIMEOUT_MS)
 		j->t_zombie = 0;
-		j->zombie_stop = false;
-	}
 
 	j->cp = cp_band(in);
 	j->pp = pp_band(in->pp_mv);
+	// A stop holds (through Zombie sleep and our deep sleep) until 0x358 allows or the
+	// plug comes out.  Releasing it on Zombie silence would loop: S2 closes -> EVSE
+	// re-applies AC -> truck wakes -> Zombie says stop again.
+	if (j->pp == PP_OPEN)
+		j->zombie_stop = false;
 	j->amps = in->pwm ? j1772_duty_to_amps(in->duty_pm) : 0;
 	j->s2_open = j->zombie_stop || j->pp == PP_LATCH;
 

@@ -16,7 +16,7 @@
 #define PP_LATCH_MV	1600
 #define PP_OPEN_MV	2500
 
-#define ZOMBIE_TIMEOUT_MS	1500	// 0x358 every 400 ms
+#define ZOMBIE_TIMEOUT_MS	1500	// 0x358 every 400 ms; "seen" flag only
 
 enum cp_state { CP_NONE = 0, CP_A, CP_B, CP_C, CP_D, CP_ERR };
 enum pp_state { PP_OPEN = 0, PP_PLUG, PP_LATCH, PP_ERR };
@@ -45,7 +45,7 @@ struct j1772 {
 	enum pp_state	pp;
 	uint8_t		amps;		// station limit
 	bool		s2_open;	// output: CP_S2_OPEN
-	bool		zombie_stop;	// last valid 0x358 said stop
+	bool		zombie_stop;	// 0x358 said stop; held until allow or unplug
 	uint32_t	t_zombie;	// last 0x358, 0 = never
 	uint8_t		st;		// 0x357 byte 3
 	uint8_t		plug;		// 0x357 byte 4

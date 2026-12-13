@@ -101,7 +101,7 @@ latch_opens_s2_and_drops_ready(void)
 }
 
 static void
-zombie_stop_opens_s2_until_allow_or_silence(void)
+zombie_stop_held_until_allow(void)
 {
 	plugged_charging();
 	in.zombie_seen = true;
@@ -116,14 +116,32 @@ zombie_stop_opens_s2_until_allow_or_silence(void)
 	j1772_step(&j, &in);
 	TEST_ASSERT_TRUE(j.s2_open);
 
-	in.now += 600;		// 1.6 s since the last 0x358
+	in.now += 60000;	// Zombie asleep: stop still held (no wake loop)
 	j1772_step(&j, &in);
-	TEST_ASSERT_FALSE(j.s2_open);
+	TEST_ASSERT_TRUE(j.s2_open);
 
 	in.zombie_seen = true;
 	in.zombie_cmd = 0x01;
 	j1772_step(&j, &in);
 	TEST_ASSERT_FALSE(j.s2_open);
+}
+
+static void
+unplug_clears_held_stop(void)
+{
+	plugged_charging();
+	in.zombie_seen = true;
+	in.zombie_cmd = 0x02;
+	j1772_step(&j, &in);
+	TEST_ASSERT_TRUE(j.s2_open);
+	in.zombie_seen = false;
+	unplugged();
+	j1772_step(&j, &in);
+	TEST_ASSERT_FALSE(j.s2_open);
+	plugged_charging();
+	j1772_step(&j, &in);
+	TEST_ASSERT_FALSE(j.s2_open);
+	TEST_ASSERT_EQUAL(CPC_ST_READY, j.st);
 }
 
 static void
@@ -155,7 +173,8 @@ main(void)
 	RUN_TEST(charging_is_ready_with_limit);
 	RUN_TEST(no_pwm_is_plugged_not_ready);
 	RUN_TEST(latch_opens_s2_and_drops_ready);
-	RUN_TEST(zombie_stop_opens_s2_until_allow_or_silence);
+	RUN_TEST(zombie_stop_held_until_allow);
+	RUN_TEST(unplug_clears_held_stop);
 	RUN_TEST(cp_minus_12_is_error);
 	RUN_TEST(pp_between_bands_is_error);
 	return UNITY_END();

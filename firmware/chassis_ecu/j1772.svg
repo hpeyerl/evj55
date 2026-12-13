@@ -97,8 +97,8 @@
   <text x="712" y="364" class="lbl">0x358 = 02</text>
 
   <path d="M758,425 L712,425" class="ln"/>
-  <text x="714" y="462" class="lbl">0x358 = 01, or</text>
-  <text x="714" y="478" class="lbl">Zombie silent 1.5 s</text>
+  <text x="714" y="462" class="lbl">0x358 = 01 (stop held</text>
+  <text x="714" y="478" class="lbl">through sleep; unplug clears)</text>
 
   <path d="M580,448 L580,528" class="ln"/>
   <text x="590" y="485" class="lbl">latch pressed</text>

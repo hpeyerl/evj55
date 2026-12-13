@@ -3,7 +3,8 @@
 // 10 ms loop: debounce inputs, read CAN, step the pawl, drive the BTN8982, send status.
 // 100 ms: measure CP / PP, step J1772, drive S2.
 // OTA: Wi-Fi only while parked + plugged in (ota.cpp).
-// Weld judgement, IMU and deep sleep are not implemented yet.
+// Deep sleep when CAN has been idle 30 s (sleep.cpp).
+// Weld judgement and IMU are not implemented yet.
 #include <Arduino.h>
 #include "driver/twai.h"
 #include "esp_timer.h"
@@ -11,6 +12,7 @@
 #include "pawl.h"
 #include "j1772.h"
 #include "ota.h"
+#include "sleep.h"
 
 #if __has_include("secrets.h")
 #include "secrets.h"
@@ -36,7 +38,7 @@ static struct pawl_in pin;
 static struct j1772 evse;
 static struct j1772_in jin;
 static struct debounce db_p, db_brake, db_weld1, db_weld2;
-static uint32_t t_vcu1;
+static uint32_t t_vcu1, t_can_any;
 
 // CP_DUTY edge capture (comparator out high = CP high)
 static volatile int64_t cp_rise, cp_edge;
@@ -57,24 +59,6 @@ cp_isr(void)
 	cp_edge = t;
 }
 
-static void
-safe_outputs(void)
-{
-	// Motor off, BTN8982 disabled
-	digitalWrite(PIN_PAWL_DRV, LOW);
-	pinMode(PIN_PAWL_DRV, OUTPUT);
-	digitalWrite(PIN_PAWL_INH, LOW);
-	pinMode(PIN_PAWL_INH, OUTPUT);
-	// S2 closed = state C, same as an unpowered board
-	digitalWrite(PIN_CP_S2_OPEN, LOW);
-	pinMode(PIN_CP_S2_OPEN, OUTPUT);
-	// CAN transceiver run (pull-down already holds it low)
-	digitalWrite(PIN_CAN_RS, LOW);
-	pinMode(PIN_CAN_RS, OUTPUT);
-
-	pinMode(PIN_LED1, OUTPUT);
-	pinMode(PIN_LED2, OUTPUT);
-}
 
 static bool
 can_start(void)
@@ -123,6 +107,7 @@ can_poll(uint32_t now)
 	twai_message_t m;
 
 	while (twai_receive(&m, 0) == ESP_OK) {
+		t_can_any = now;
 		if (m.identifier == CAN_ID_VCU1 && m.data_length_code >= 3) {
 			pin.rpm = (int16_t)(m.data[0] | m.data[1] << 8);
 			pin.dir = (int8_t)m.data[2];
@@ -228,10 +213,24 @@ ota_allowed(void)
 	    (evse.cp == CP_B || evse.cp == CP_C);
 }
 
+// Truck asleep (CAN idle), nothing moving, no OTA, latch not pressed
+static bool
+may_sleep(uint32_t now)
+{
+	return now - t_can_any >= SLEEP_CAN_IDLE_MS && !pawl.motor &&
+	    (pawl.state == PAWL_PARKED || pawl.state == PAWL_RELEASED ||
+	    pawl.state == PAWL_FAULT) && !ota_active() && evse.pp != PP_LATCH;
+}
+
 void
 setup(void)
 {
-	safe_outputs();
+	bool zombie_stop;
+
+	// Motor off, CAN transceiver running, S2 as before sleep (closed on a cold boot)
+	zombie_stop = sleep_boot();
+	pinMode(PIN_LED1, OUTPUT);
+	pinMode(PIN_LED2, OUTPUT);
 	pinMode(PIN_P_SENSE, INPUT);
 	pinMode(PIN_BRAKE, INPUT);
 	pinMode(PIN_WELD1, INPUT);
@@ -252,10 +251,15 @@ setup(void)
 	pawl_init(&pawl, &pin);
 
 	j1772_init(&evse);
+	evse.zombie_stop = zombie_stop;
+	evse.s2_open = zombie_stop;
 	pinMode(PIN_CP_DUTY, INPUT);
 	attachInterrupt(PIN_CP_DUTY, cp_isr, CHANGE);
 
 	ota_init(ota_start);
+	t_can_any = millis();
+	Serial.printf("chassis_ecu: boot (wake cause %d), zombie stop held %d\n",
+	    (int)esp_sleep_get_wakeup_cause(), zombie_stop);
 }
 
 void
@@ -290,6 +294,10 @@ loop(void)
 		j1772_step(&evse, &jin);
 		jin.zombie_seen = false;
 		digitalWrite(PIN_CP_S2_OPEN, evse.s2_open);
+		if (may_sleep(now)) {
+			Serial.println("chassis_ecu: CAN idle, deep sleep");
+			sleep_enter(evse.zombie_stop, evse.s2_open, evse.pp == PP_PLUG);
+		}
 	}
 	if (now - t_cpc >= 200) {
 		t_cpc = now;
