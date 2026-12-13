@@ -82,6 +82,18 @@ Home WiFi ←→ ESP32 NAT Router ←→ Zombieverter web UI
 | EPB red LED | GPIO input (Block A, active-high) | Reflects latched applied state |
 | Backlight PWM | PWM output | Waveshare 12.3" DSI panel |
 
+## Diagnostic Access
+
+No OBD/diagnostic connector. All buses are reached as socketcan on the CM3 dashboard.
+
+| Bus | Path to CM3 | Direction |
+|-----|-------------|-----------|
+| CAN1 | CM3 CAN HAT+ (native) | RX/TX |
+| CAN2 | CM3 CAN HAT+ (native) | RX/TX |
+| CAN3 | PolyBMS (T-2CAN) -> cannelloni (UDP over the CM3 WiFi AP) -> vcan on CM3 | RX only |
+
+Physical fallback: the CAN choc strips in the cancan.
+
 ## Clockspring Wiring (M5Dial to column IS3050G)
 
 | Clockspring pin | Signal | Notes |
@@ -96,6 +108,7 @@ Home WiFi ←→ ESP32 NAT Router ←→ Zombieverter web UI
 
 - [ ] CM3 CAN HAT+ device-tree work (board booted, ssh'd in, hostname ev-dashboard; CAN dts still needed)
 - [ ] Waveshare 12.3" DSI bring-up on CM3
+- [ ] PolyBMS cannelloni sender (CAN3, RX only) + CM3 cannelloni/vcan service
 - [ ] VSS pulse counter code (exists in another chat, needs integration)
 - [ ] Headlight pot ADC + CAN dimming broadcast
 - [ ] EPB sense-only GPIO task (no auto-engage — dropped as a safety call, driver uses the physical button)
