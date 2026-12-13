@@ -64,6 +64,9 @@ running config.
       Needed for public charging with the chassis_ecu. (charging-j1772-notes)
 - [ ] **CPC 0x357 RX timeout** - `CPC.cpp` latches the last status if the chassis_ecu goes silent;
       add a timeout that drops ACrequest. (charging-j1772-notes)
+- [ ] **Top-up while plugged** - `ChgLck` (set on auto-termination) only clears in MOD_RUN
+      (`stm32_vcu.cpp:311`), so a parked, plugged truck never re-charges. Possible patch: clear it
+      when the pack drops by a set amount while plugged. (chassis_ecu SPEC, J1772)
 - [ ] **Cruise buttons** - only the Subaru vehicle class reads cruise input; using the cruise stalk
       needs cruise state over CAN from the chassis_ecu (or the Subaru class). Undecided.
       (evj55_contexts/DASH_CONTROLS_CONTEXT.md)

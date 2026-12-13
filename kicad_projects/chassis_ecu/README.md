@@ -20,13 +20,14 @@ What the schematic must satisfy. Review against these.
 **Jobs:** parking-pawl drive, J1772 car-side pilot (CP) and proximity (PP), contactor-weld sense,
 brake / P-position inputs, 2 analog inputs, 6-axis IMU, one CAN bus. The EPB is NOT on this board.
 
-**Supply (J20 A2, switched 12V):**
+**Supply (J20 A2, permanent B+):**
 - Steady state <= 15 V (DC-DC fed, no alternator). Spikes from inductive kickback, wiring ring and
   terminal let-go (microseconds) must be clamped; no sustained overvoltage.
 - Reverse battery must not damage the logic side and must not blow the board fuse.
 - 3.3 V from a BD733L5FP LDO (45 V in, 500 mA, 6 uA Ib). ESP32 radio stays off in normal running
   (LDO dissipation); OTA only on the bench or parked in a cool shop.
-- Low sleep current is wanted (an optional harness change feeds the board from permanent B+).
+- Low sleep current: the board stays powered with the truck asleep (holds J1772 state B after a
+  finished charge) and deep-sleeps. Estimate ~2.4 mA unplugged, ~12 mA plugged holding state B.
 
 **Opto inputs x4 (J20 B2-B5: P_SENSE, BRAKE, WELD1, WELD2):** 12V-active, opto-coupled (level shift
 and robustness; NOT isolated - the inputs share vehicle GND), active-low at the GPIO, filtered.

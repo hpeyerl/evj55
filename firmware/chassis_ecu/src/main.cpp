@@ -2,13 +2,15 @@
 //
 // 10 ms loop: debounce inputs, read CAN, step the pawl, drive the BTN8982, send status.
 // 100 ms: measure CP / PP, step J1772, drive S2.
-// Weld judgement, IMU and OTA are not implemented yet.
+// OTA: Wi-Fi only while parked + plugged in (ota.cpp).
+// Weld judgement, IMU and deep sleep are not implemented yet.
 #include <Arduino.h>
 #include "driver/twai.h"
 #include "esp_timer.h"
 #include "pins.h"
 #include "pawl.h"
 #include "j1772.h"
+#include "ota.h"
 
 #if __has_include("secrets.h")
 #include "secrets.h"
@@ -199,6 +201,33 @@ send_analog(void)
 	can_send(CAN_ID_ANALOG, b);
 }
 
+// OTA flash starting: the loop stops while it writes, then the board reboots.  Motor off,
+// and the Zombie must not be left latched on "ready" (CPC.cpp has no 0x357 timeout).
+static void
+ota_start(void)
+{
+	uint8_t b[8];
+	int i;
+
+	digitalWrite(PIN_PAWL_DRV, LOW);
+	digitalWrite(PIN_PAWL_INH, LOW);
+	j1772_frame357(&evse, b);
+	if (b[3] == CPC_ST_READY)
+		b[3] = CPC_ST_PLUGGED;
+	for (i = 0; i < 3; i++) {
+		can_send(CAN_ID_CPC_TX, b);
+		delay(20);
+	}
+}
+
+// Parked and plugged in (charging or not)
+static bool
+ota_allowed(void)
+{
+	return pawl.state == PAWL_PARKED && evse.pp == PP_PLUG &&
+	    (evse.cp == CP_B || evse.cp == CP_C);
+}
+
 void
 setup(void)
 {
@@ -225,6 +254,8 @@ setup(void)
 	j1772_init(&evse);
 	pinMode(PIN_CP_DUTY, INPUT);
 	attachInterrupt(PIN_CP_DUTY, cp_isr, CHANGE);
+
+	ota_init(ota_start);
 }
 
 void
@@ -236,6 +267,7 @@ loop(void)
 
 	now = millis();
 	can_poll(now);
+	ota_poll(now, ota_allowed());
 	if (now - t_step < 10)
 		return;
 	t_step = now;

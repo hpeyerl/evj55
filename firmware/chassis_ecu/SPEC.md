@@ -97,8 +97,17 @@ Actuator turns one way only: P -> other positions -> P. Only P is sensed (P_SENS
 
 ## Radio
 - Wi-Fi / BT off in normal running (LDO dissipation).
-- OTA enabled only while PARKED and plugged in (PP inserted, CP state B or C). Wi-Fi off again on
-  leaving either. Before flashing: drop 0x357 status 0x03.
+- OTA: Wi-Fi STA only (no AP), joining the truck's CM3 AP (`STA_SSID` in `secrets.h`). On while
+  PARKED and plugged in (PP plug, CP state B or C, charging or not); off 5 s after either ends.
+  ArduinoOTA, host `chassis-ecu.local`, password `OTA_PASSWORD`. Upload:
+  `OTA_PASSWORD=... pio run -e chassis_ecu_ota -t upload`. The CM3 must be awake to route it.
+- Flash start: motor off, 0x357 status forced to 0x01 (not ready) and sent 3 times, since the
+  Zombie keeps the last status while the board reboots.
+
+## Power
+- Fed from permanent B+ (J20 A2): stays up with the truck asleep, holds state B after a finished
+  charge. Deep sleep: TBD (wake on CAN RX IO21, PP IO2, opto IO11-14; IO42 held high through
+  sleep if S2 is open).
 
 ## Open (TBD)
 - IMU use (logging / tilt for park?).
