@@ -37,7 +37,7 @@ circuit values: that README. This file = what the firmware does. TBD = not decid
 | 0x357 | TX, 200 ms | Zombie CPC (interface=CPC). B0 IsoStop, B1-2 AC limit A (LE), B3 status (0x03 = ready to charge, 0x07 = error, other non-zero = plugged), B4 plug (0 none, 2 inserted, 3 error), B5 lock. |
 | 0x358 | RX, 400 ms | Zombie CPC. B0 0x01 = allow charge, 0x02 = stop. |
 | 0x510 | RX | Zombie canmap (VCU1): `speed` B0-1 (motor rpm, signed), `dir` B2 (signed: -1 R, 0 N, 1 D, 2 P). |
-| 0x530 | TX, 100 ms | Status. B0 pawl state (0 PARKED, 1 RELEASING, 2 RELEASED, 3 ENGAGING, 4 FAULT). B1 fault (0 none, 1 timeout, 2 stall, 3 latched). B2 flags: b0 P_SENSE, b1 BRAKE, b2 WELD1, b3 WELD2, b4 0x510 ok, b5 motor on, b6 P lost while parked. B3-5 J1772 (TBD). |
+| 0x530 | TX, 100 ms | Status. B0 pawl state (0 PARKED, 1 RELEASING, 2 RELEASED, 3 ENGAGING, 4 FAULT). B1 fault (0 none, 1 timeout, 2 stall, 3 latched). B2 flags: b0 P_SENSE, b1 BRAKE, b2 WELD1, b3 WELD2, b4 0x510 ok, b5 motor on, b6 P lost while parked. B3 CP state (0 none, 1 A, 2 B, 3 C, 4 D, 5 error). B4 PP (0 open, 1 plug, 2 latch pressed, 3 error). B5 station A. B6: b0 S2 open, b1 PWM present, b2 0x358 seen. |
 | 0x531 | TX, 500 ms | Analog, uint16 LE: B0-1 12 V, B2-3 AIN1, B4-5 AIN2 (10 mV units); B6-7 PAWL_IS (mV). |
 
 - Zombie CAN maps (single list for all consumers): `evj55-dashboard/zombie_can_map.txt`. The board
@@ -78,15 +78,18 @@ Actuator turns one way only: P -> other positions -> P. Only P is sensed (P_SENS
 | 2 faults in a row on one request | motor off, latched | power cycle |
 
 ## J1772 (car side, never generates the pilot)
-- CP state from CP_LVL sampled in the high phase: A / B / C bands; no pilot / -12 V = no EVSE.
-- Duty from CP_DUTY capture -> station current: duty <= 85 %: A = duty x 0.6 (10-85 %); 85-96 %:
-  A = (duty - 64) x 2.5.
-- PP: open / plug inserted / latch pressed (ADC bands).
+- Every 100 ms: CP high level = max of a 1.2 ms CP_LVL burst; bands A / B / C / D (mV edges
+  2780 / 2440 / 2100 / 1760); ~0 V without PWM = no pilot; anything lower = error.
+- Duty from CP_DUTY edge timestamps (ISR); no edge for 5 ms = no PWM. Station current: 8-10 % ->
+  6 A; 10-85 % -> duty x 0.6; 85-96 % -> (duty - 64) x 2.5; else 0. Truncated (never over).
+- PP bands (mV): < 750 plug, < 1600 latch pressed, >= 2500 open, between = error.
 - S2 (CP_S2_OPEN):
-  - Default after boot: closed (state C), same as unpowered.
-  - Open (state B) when 0x358 says stop, the latch button is pressed, or a fault.
-- 0x357 status: 0x03 only when plug inserted, PWM present, S2 closed, latch not pressed.
-- Latch pressed: open S2 and drop 0x357 status before the plug comes out.
+  - Closed (state C) by default, same as unpowered.
+  - Open (state B) while the last 0x358 said stop, or the latch button is pressed.
+  - 0x358 silent for 1.5 s (Zombie asleep): back to closed.
+- 0x357 every 200 ms. Status 0x03 only with: plug in, latch not pressed, S2 closed, PWM, CP state
+  C, limit > 0. Plug in otherwise: 0x01. CP or PP error: 0x07. Unplugged: 0x00.
+- Code: `src/j1772.cpp` (host tests in `test/test_j1772`).
 
 ## Weld sense
 - WELD1 / WELD2 state -> status frame. The firmware does not judge welds (needs the commanded
