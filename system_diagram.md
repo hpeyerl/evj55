@@ -92,7 +92,7 @@ No OBD/diagnostic connector. All buses are reached as socketcan on the CM3 dashb
 | CAN2 | CM3 CAN HAT+ (native) | RX/TX |
 | CAN3 | PolyBMS (T-2CAN) -> cannelloni (UDP over the CM3 WiFi AP) -> vcan on CM3 | RX only |
 
-Physical fallback: the CAN choc strips in the cancan.
+Physical fallback: the CAN1/CAN2/CAN3 choc strips in the cancan (the BMS/T-2CAN lives in the cancan, so CAN3 is tapped there too).
 
 ## Clockspring Wiring (M5Dial to column IS3050G)
 
