@@ -37,8 +37,8 @@ circuit values: that README. This file = what the firmware does. TBD = not decid
 | 0x357 | TX, 200 ms | Zombie CPC (interface=CPC). B0 IsoStop, B1-2 AC limit A (LE), B3 status (0x03 = ready to charge, 0x07 = error, other non-zero = plugged), B4 plug (0 none, 2 inserted, 3 error), B5 lock. |
 | 0x358 | RX, 400 ms | Zombie CPC. B0 0x01 = allow charge, 0x02 = stop. |
 | 0x510 | RX | Zombie canmap (VCU1): `speed` B0-1 (motor rpm, signed), `dir` B2 (signed: -1 R, 0 N, 1 D, 2 P). |
-| 0x530 | TX, 100 ms | chassis_ecu status: pawl state, fault code, P_SENSE, BRAKE, WELD1 / 2, J1772 state, PP state, station A. |
-| 0x531 | TX, 500 ms | chassis_ecu analog: 12 V, AIN1, AIN2, pawl current. |
+| 0x530 | TX, 100 ms | Status. B0 pawl state (0 PARKED, 1 RELEASING, 2 RELEASED, 3 ENGAGING, 4 FAULT). B1 fault (0 none, 1 timeout, 2 stall, 3 latched). B2 flags: b0 P_SENSE, b1 BRAKE, b2 WELD1, b3 WELD2, b4 0x510 ok, b5 motor on, b6 P lost while parked. B3-5 J1772 (TBD). |
+| 0x531 | TX, 500 ms | Analog, uint16 LE: B0-1 12 V, B2-3 AIN1, B4-5 AIN2 (10 mV units); B6-7 PAWL_IS (mV). |
 
 - Zombie CAN maps (single list for all consumers): `evj55-dashboard/zombie_can_map.txt`. The board
   needs nothing new there: 0x510 already carries `speed` and `dir`.

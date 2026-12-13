@@ -1,14 +1,31 @@
 // chassis_ecu firmware.  Spec: ../SPEC.md
 //
-// Scaffold: safe output states, CAN1 up, inputs and analogs printed once a second.
-// Pawl / J1772 state machines are not implemented yet.
+// 10 ms loop: debounce inputs, read 0x510, step the pawl, drive the BTN8982, send status.
+// J1772, weld judgement, IMU and OTA are not implemented yet.
 #include <Arduino.h>
 #include "driver/twai.h"
 #include "pins.h"
+#include "pawl.h"
 
 #if __has_include("secrets.h")
 #include "secrets.h"
 #endif
+
+#define CAN_ID_VCU1	0x510	// Zombie canmap: speed@0/16(s) dir@16/8(s)
+#define CAN_ID_STATUS	0x530
+#define CAN_ID_ANALOG	0x531
+
+#define DEBOUNCE_N	3	// samples (10 ms each) an input must hold to change
+
+struct debounce {
+	bool	state;
+	uint8_t	n;
+};
+
+static struct pawl pawl;
+static struct pawl_in pin;
+static struct debounce db_p, db_brake, db_weld1, db_weld2;
+static uint32_t t_vcu1;
 
 static void
 safe_outputs(void)
@@ -42,11 +59,81 @@ can_start(void)
 	return twai_start() == ESP_OK;
 }
 
-// Active-low opto input -> true when 12 V is present
+// Active-low opto input, debounced -> true when 12 V is present
 static bool
-opto(int pin)
+opto(struct debounce *d, int pin)
 {
-	return digitalRead(pin) == LOW;
+	bool raw;
+
+	raw = digitalRead(pin) == LOW;
+	if (raw == d->state)
+		d->n = 0;
+	else if (++d->n >= DEBOUNCE_N) {
+		d->state = raw;
+		d->n = 0;
+	}
+	return d->state;
+}
+
+static void
+can_send(uint32_t id, const uint8_t *data)
+{
+	twai_message_t m;
+
+	memset(&m, 0, sizeof(m));
+	m.identifier = id;
+	m.data_length_code = 8;
+	memcpy(m.data, data, 8);
+	twai_transmit(&m, 0);
+}
+
+static void
+can_poll(uint32_t now)
+{
+	twai_message_t m;
+
+	while (twai_receive(&m, 0) == ESP_OK) {
+		if (m.identifier == CAN_ID_VCU1 && m.data_length_code >= 3) {
+			pin.rpm = (int16_t)(m.data[0] | m.data[1] << 8);
+			pin.dir = (int8_t)m.data[2];
+			t_vcu1 = now;
+		}
+	}
+	pin.can_ok = t_vcu1 != 0 && now - t_vcu1 < PAWL_CAN_TIMEOUT_MS;
+}
+
+static void
+put16(uint8_t *b, uint16_t v)
+{
+	b[0] = v & 0xff;
+	b[1] = v >> 8;
+}
+
+// 0x530: B0 pawl state, B1 fault, B2 flags, B3-5 J1772 (not yet), B6-7 0
+static void
+send_status(void)
+{
+	uint8_t b[8] = { 0 };
+
+	b[0] = pawl.state;
+	b[1] = pawl.fault;
+	b[2] = db_p.state | db_brake.state << 1 | db_weld1.state << 2 |
+	    db_weld2.state << 3 | pin.can_ok << 4 | pawl.motor << 5 |
+	    pawl.p_lost << 6;
+	can_send(CAN_ID_STATUS, b);
+}
+
+// 0x531: 12 V, AIN1, AIN2 in 10 mV; pawl IS in mV.  All uint16 LE.
+static void
+send_analog(void)
+{
+	uint8_t b[8];
+
+	put16(b, analogReadMilliVolts(PIN_VSENSE_12V) * 11 / 10);
+	put16(b + 2, analogReadMilliVolts(PIN_AIN1) * 122 / 220);
+	put16(b + 4, analogReadMilliVolts(PIN_AIN2) * 122 / 220);
+	put16(b + 6, pin.is_mv);
+	can_send(CAN_ID_ANALOG, b);
 }
 
 void
@@ -61,31 +148,55 @@ setup(void)
 
 	Serial.begin(115200);
 	Serial.printf("chassis_ecu: CAN %s\n", can_start() ? "up" : "FAILED");
+
+	// Start the debouncers at the current levels: the pawl's boot state comes from P_SENSE
+	db_p.state = digitalRead(PIN_P_SENSE) == LOW;
+	db_brake.state = digitalRead(PIN_BRAKE) == LOW;
+	db_weld1.state = digitalRead(PIN_WELD1) == LOW;
+	db_weld2.state = digitalRead(PIN_WELD2) == LOW;
+	pin.now = millis();
+	pin.p_sense = db_p.state;
+	pin.dir = DIR_PARK;
+	pawl_init(&pawl, &pin);
 }
 
 void
 loop(void)
 {
-	static uint32_t last;
-	twai_message_t m;
+	static uint32_t t_step, t_status, t_analog, t_print;
+	uint32_t now;
 
-	while (twai_receive(&m, 0) == ESP_OK) {
-		if (m.identifier == 0x358)
-			Serial.printf("0x358 b0=%02x\n", m.data[0]);
-	}
-
-	if (millis() - last < 1000)
+	now = millis();
+	can_poll(now);
+	if (now - t_step < 10)
 		return;
-	last = millis();
-	digitalWrite(PIN_LED1, !digitalRead(PIN_LED1));
+	t_step = now;
 
-	Serial.printf("P=%d BRK=%d W1=%d W2=%d  12V=%.2f AIN1=%.2f AIN2=%.2f  "
-	    "CP=%.2f PP=%.2f IS=%d mV\n",
-	    opto(PIN_P_SENSE), opto(PIN_BRAKE), opto(PIN_WELD1), opto(PIN_WELD2),
-	    analogReadMilliVolts(PIN_VSENSE_12V) * 11.0 / 1000,
-	    analogReadMilliVolts(PIN_AIN1) * (122.0 / 22.0) / 1000,
-	    analogReadMilliVolts(PIN_AIN2) * (122.0 / 22.0) / 1000,
-	    analogReadMilliVolts(PIN_CP_LVL) / 1000.0,
-	    analogReadMilliVolts(PIN_PP_SENSE) / 1000.0,
-	    analogReadMilliVolts(PIN_PAWL_IS));
+	pin.now = now;
+	pin.p_sense = opto(&db_p, PIN_P_SENSE);
+	pin.brake = opto(&db_brake, PIN_BRAKE);
+	opto(&db_weld1, PIN_WELD1);
+	opto(&db_weld2, PIN_WELD2);
+	pin.is_mv = analogReadMilliVolts(PIN_PAWL_IS);
+
+	pawl_step(&pawl, &pin);
+	digitalWrite(PIN_PAWL_INH, pawl.motor);
+	digitalWrite(PIN_PAWL_DRV, pawl.motor);
+	digitalWrite(PIN_LED2, pawl.state == PAWL_FAULT);
+
+	if (now - t_status >= 100) {
+		t_status = now;
+		send_status();
+	}
+	if (now - t_analog >= 500) {
+		t_analog = now;
+		send_analog();
+	}
+	if (now - t_print >= 1000) {
+		t_print = now;
+		digitalWrite(PIN_LED1, !digitalRead(PIN_LED1));
+		Serial.printf("pawl %d fault %d motor %d  P=%d BRK=%d can=%d dir=%d rpm=%d IS=%u\n",
+		    pawl.state, pawl.fault, pawl.motor, pin.p_sense, pin.brake,
+		    pin.can_ok, pin.dir, pin.rpm, pin.is_mv);
+	}
 }
