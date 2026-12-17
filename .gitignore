@@ -2,3 +2,11 @@
 # vim swap files + nested reference clone (added by mistake)
 *.swp
 wiring/gs450h_ls600hl_zombie_vcu/
+
+# KiCad autosave backups and board STEP exports (may embed vendor 3D models)
+*-backups/
+kicad_projects/**/.step
+# Saved web pages (chat transcripts) and private notes
+*_files/
+*.htm
+KICAD_SKILL.md

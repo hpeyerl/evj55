@@ -1,0 +1,77 @@
+Info: Processing symbol 'C2:Capacitor_THT:CP_Radial_D6.3mm_P2.50mm'.
+Info: Processing symbol 'C3:Capacitor_THT:CP_Radial_D6.3mm_P2.50mm'.
+Info: Processing symbol 'C_BOOT1:Capacitor_SMD:C_0402_1005Metric'.
+Info: Processing symbol 'U3:Package_TO_SOT_SMD:TO-263-5_TabPin3'.
+Info: Processing symbol 'C_IN2:Capacitor_SMD:C_0402_1005Metric'.
+Info: Processing symbol 'C_MR1:Capacitor_THT:CP_Radial_D6.3mm_P2.50mm'.
+Info: Processing symbol 'C_MR2:Capacitor_THT:CP_Radial_D6.3mm_P2.50mm'.
+Info: Processing symbol 'C_MR3:Capacitor_THT:CP_Radial_D6.3mm_P2.50mm'.
+Info: Processing symbol 'C_MR4:Capacitor_THT:CP_Radial_D6.3mm_P2.50mm'.
+Info: Processing symbol 'C_OUT1:Capacitor_SMD:C_1210_3225Metric'.
+Info: Processing symbol 'C_OUT2:Capacitor_SMD:C_0402_1005Metric'.
+Info: Processing symbol 'D1:Diode_SMD:D_SMA'.
+Info: Processing symbol 'D2:Diode_SMD:D_SMA'.
+Info: Processing symbol 'DZ1:Package_TO_SOT_SMD:SOT-23'.
+Info: Processing symbol 'DZ2:Package_TO_SOT_SMD:SOT-23'.
+Info: Processing symbol 'D_MR1:Diode_THT:D_DO-201AD_P5.08mm_Vertical'.
+Info: Processing symbol 'D_MR2:Diode_THT:D_DO-201AD_P5.08mm_Vertical'.
+Info: Processing symbol 'D_MR3:Diode_THT:D_DO-201AD_P5.08mm_Vertical'.
+Info: Processing symbol 'D_MR4:Diode_THT:D_DO-201AD_P5.08mm_Vertical'.
+Info: Processing symbol 'D_REVP1:Diode_SMD:D_SMA'.
+Info: Processing symbol 'D_Z_DIM1:Package_TO_SOT_SMD:SOT-23'.
+Info: Processing symbol 'D_Z_VSS1:Package_TO_SOT_SMD:SOT-23'.
+Info: Processing symbol 'J1:Connector_PinSocket_2.54mm:PinSocket_2x13_P2.54mm_Vertical'.
+Info: Processing symbol 'J2:Connector_PinSocket_2.54mm:PinSocket_2x13_P2.54mm_Vertical'.
+Info: Processing symbol 'J_12V_IN1:TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-2-3.5-H_1x02_P3.50mm_Horizontal'.
+Info: Processing symbol 'J_CAN1:TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-3-3.5-H_1x03_P3.50mm_Horizontal'.
+Info: Processing symbol 'J_DIM1:TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-2-3.5-H_1x02_P3.50mm_Horizontal'.
+Info: Processing symbol 'J_DISP_PWR1:TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-2-3.5-H_1x02_P3.50mm_Horizontal'.
+Info: Processing symbol 'J_EPB1:TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-4-3.5-H_1x04_P3.50mm_Horizontal'.
+Info: Processing symbol 'J_MR1:TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-2-3.5-H_1x02_P3.50mm_Horizontal'.
+Info: Processing symbol 'J_MR2:TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-2-3.5-H_1x02_P3.50mm_Horizontal'.
+Info: Processing symbol 'J_MR3:TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-2-3.5-H_1x02_P3.50mm_Horizontal'.
+Info: Processing symbol 'J_MR4:TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-2-3.5-H_1x02_P3.50mm_Horizontal'.
+Info: Processing symbol 'J_STEMMA1:Connector_JST:JST_SH_BM04B-SRSS-TB_1x04-1MP_P1.00mm_Vertical'.
+Info: Processing symbol 'C_IN1:Capacitor_SMD:C_1210_3225Metric'.
+Info: Processing symbol 'J_VSS_IN1:TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-3-3.5-H_1x03_P3.50mm_Horizontal'.
+Info: Processing symbol 'L1:Inductor_SMD:L_Bourns_SRR1260'.
+Info: Processing symbol 'L2:Inductor_SMD:L_Bourns_SRR1260'.
+Info: Processing symbol 'Q1:Package_TO_SOT_SMD:TO-252-2'.
+Info: Processing symbol 'Q2:Package_TO_SOT_SMD:TO-252-2'.
+Info: Processing symbol 'Q3:Package_TO_SOT_SMD:TO-252-2'.
+Info: Processing symbol 'Q4:Package_TO_SOT_SMD:TO-252-2'.
+Info: Processing symbol 'Q5:Package_TO_SOT_SMD:SOT-23'.
+Info: Processing symbol 'R_DIM_10K1:Resistor_SMD:R_0402_1005Metric'.
+Info: Processing symbol 'R_EPB_G1:Resistor_SMD:R_0402_1005Metric'.
+Info: Processing symbol 'R_EPB_GRN1:Resistor_SMD:R_0402_1005Metric'.
+Info: Processing symbol 'R_EPB_PD1:Resistor_SMD:R_0402_1005Metric'.
+Info: Processing symbol 'R_EPB_RED1:Resistor_SMD:R_0402_1005Metric'.
+Info: Processing symbol 'R_FB1:Resistor_SMD:R_0402_1005Metric'.
+Info: Processing symbol 'R_FB2:Resistor_SMD:R_0402_1005Metric'.
+Info: Processing symbol 'R_MR1_G1:Resistor_SMD:R_0402_1005Metric'.
+Info: Processing symbol 'R_MR1_PD1:Resistor_SMD:R_0402_1005Metric'.
+Info: Processing symbol 'R_MR2_G2:Resistor_SMD:R_0402_1005Metric'.
+Info: Processing symbol 'R_MR2_PD2:Resistor_SMD:R_0402_1005Metric'.
+Info: Processing symbol 'R_MR3_G3:Resistor_SMD:R_0402_1005Metric'.
+Info: Processing symbol 'R_MR3_PD3:Resistor_SMD:R_0402_1005Metric'.
+Info: Processing symbol 'R_MR4_G4:Resistor_SMD:R_0402_1005Metric'.
+Info: Processing symbol 'R_MR4_PD4:Resistor_SMD:R_0402_1005Metric'.
+Info: Processing symbol 'R_VSS_10K1:Resistor_SMD:R_0402_1005Metric'.
+Info: Processing symbol 'U1:Package_SO:SOIC-8_3.9x4.9mm_P1.27mm'.
+Info: Processing symbol 'U2:Package_SO:SOIC-8_3.9x4.9mm_P1.27mm'.
+Add D_MR1 'Do not place' fabrication attribute.
+Add D_MR2 'Do not place' fabrication attribute.
+Add D_MR3 'Do not place' fabrication attribute.
+Add D_MR4 'Do not place' fabrication attribute.
+Warning: No net found for component J_STEMMA1 pad MP (no pin MP in symbol).
+Warning: No net found for component U2 pad 7 (no pin 7 in symbol).
+Warning: No net found for component U2 pad 6 (no pin 6 in symbol).
+Warning: No net found for component U2 pad 8 (no pin 8 in symbol).
+Warning: No net found for component J_STEMMA1 pad MP (no pin MP in symbol).
+Error: Cannot update D_MR1 (footprint 'Diode_THT:D_DO-201AD_P5.08mm_Vertical' not found).
+Error: Cannot update D_MR2 (footprint 'Diode_THT:D_DO-201AD_P5.08mm_Vertical' not found).
+Error: Cannot update D_MR3 (footprint 'Diode_THT:D_DO-201AD_P5.08mm_Vertical' not found).
+Error: Cannot update D_MR4 (footprint 'Diode_THT:D_DO-201AD_P5.08mm_Vertical' not found).
+
+
+Info: Total warnings: 5, errors: 4.
