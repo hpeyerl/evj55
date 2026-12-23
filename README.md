@@ -7,7 +7,7 @@ Files related to my EV conversion project.
 ## Related repos
 
 - [evj55-dashboard](https://github.com/hpeyerl/evj55-dashboard) - dashboard firmware (Radxa CM3 + dual-CAN HAT+)
-- [Wiring Harness](wiring/splice-cad-rendered/EVJ-55_plan_all_pages_schematic.pdf)
+- [Wiring Harness](rendered/evj-55.plan_all_pages.pdf)
 
 # Network system diagram
 
