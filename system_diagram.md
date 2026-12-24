@@ -1,59 +1,64 @@
 # FJ55 EV — System Diagram
 
-## CAN Bus (500 kbps) — all nodes on same bus
+## CAN buses (all 500 kbps)
+
+Drawn in [system_diagram.svg](system_diagram.svg).
 
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│                     CAN BUS 500 kbps                            │
-│                                                                 │
-│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐          │
-│  │   M5Dial     │  │ Zombieverter │  │     BMS      │          │
-│  │ steering whl │  │motor control │  │ Lilygo T-CAN │          │
-│  └──────┬───────┘  └──────┬───────┘  └──────┬───────┘          │
-│         │clockspring      │                 │                   │
-│  ┌──────┴───────┐         │                 │                   │
-│  │   IS3050G    │         │                 │                   │
-│  │ column fixed │         │                 │                   │
-│  └──────┬───────┘         │                 │                   │
-│         │                 │                 │                   │
-│  ───────┴─────────────────┴─────────────────┴────────────────  │
-│                              │                                  │
-│                   ┌──────────┴──────────┐                       │
-│                   │     Dashboard       │                       │
-│                   │  Radxa CM3          │                       │
-│                   │  dual-CAN HAT+      │                       │
-│                   │  Waveshare 12.3" DSI│                       │
-│                   └──────────┬──────────┘                       │
-└──────────────────────────────┼──────────────────────────────────┘
-                               │
-        ┌──────────────────────┼──────────────────────┐
-        │                      │                      │
-┌───────┴──────┐    ┌──────────┴───────┐   ┌──────────┴───────┐
-│ Headlight pot│    │   VSS sensor     │   │    EPB sense     │
-│ ADC→dimming  │    │  PCNT edge count │   │ Grn/Red LEDs only│
-└──────────────┘    └──────────────────┘   └──────────────────┘
+CAN1 ──┬──────────┬────────────┬───────────┬───────────┬───────────┬───────────┬──
+       │          │            │           │           │           │           │
+    M5Dial   Chassis ECU   BMW i3 CSC   ISA shunt     BMS     ZombieVerter    CM3
+    shifter  + IMU (I2C)       ×3      HV current  T-2CAN if1   CAN EXT     HAT_CAN1
+
+CAN2 ──┬──────────────┬──────────────┬──
+       │              │              │
+  ZombieVerter  Dilong charger      CM3
+   CAN EXT 2     OBC + DC-DC      HAT_CAN2
+
+CAN3 ──┬──────────────┬──      (private to the BMS)
+       │              │
+      BMS        BMW i3 CSC
+   T-2CAN if2        ×7
 ```
+
+| Node | CAN1 | CAN2 | CAN3 |
+|------|:----:|:----:|:----:|
+| M5Dial (shifter, center dash) | x | | |
+| Chassis ECU (ESP32-S3, with IMU) | x | | |
+| BMS (Lilygo T-2CAN) | x | | x |
+| BMW i3 CSCs (10 total) | 3 | | 7 |
+| ISA shunt | x | | |
+| ZombieVerter | x | x | |
+| Dilong charger | | x | |
+| CM3 dashboard (dual-CAN HAT+) | x | x | |
+
+CM3 local I/O: Waveshare 12.3" DSI, headlight pot, VSS sensor, EPB sense (Grn/Red LEDs only),
+air suspension (on the CM3 HAT, 2 corners).
 
 ## WiFi Network
 
+The CM3 dashboard is the truck's WiFi access point and NAT router. There is no separate router board.
+
 ```
-Home WiFi ←→ ESP32 NAT Router ←→ Zombieverter web UI
-                               ←→ BMS web UI
-                               ←→ Dashboard (Tab5 or P4-NANO)
-                               ←→ Shifter (M5Dial) web UI
+Upstream WiFi ←→ CM3 (dashboard + AP + NAT router) ←→ Zombieverter web UI
+                                                   ←→ BMS web UI
+                                                   ←→ Shifter (M5Dial) web UI
+                                                   ←→ Chassis ECU (OTA)
 ```
 
 ## Hardware Selection
 
 | # | Component | Hardware | Status |
 |---|-----------|----------|--------|
-| 1 | Steering wheel shifter | M5Dial + IS3050G CAN unit | ✅ Done |
-| 2 | BMS interface | Lilygo T-CAN485 | ✅ Done |
-| 3 | NAT router | ESP32 (dedicated, esp32_nat_router) | ⏳ TBD |
+| 1 | Shifter (center dash) | M5Dial | ✅ Done |
+| 2 | BMS interface | Lilygo T-2CAN | ✅ Done |
+| 3 | WiFi AP + NAT router | Radxa CM3 (same board as the dashboard) | ⏳ TBD |
 | 4 | Dashboard (bench/dev) | M5Stack Tab5 (ESP32-P4) | ⚠️ Superseded |
 | 5 | Dashboard (production) | Radxa CM3 + dual-CAN HAT+ + Waveshare 12.3" DSI | ⏳ In progress (CM3 booted, CAN dts pending) |
 | 6 | Reverse camera | TBD (CSI too short for 14ft run) | 🔮 Future |
 | 7 | EPB | RevUS controller drives caliper; CM3 senses Grn/Red only, no auto-cmd | ✅ Decided |
+| 8 | Chassis ECU | ESP32-S3 board (pawl, J1772 pilot, IMU), on CAN1 | ⏳ In progress |
+| 9 | Air suspension | CM3 HAT, 2 corners | ⏳ In progress |
 
 ## CAN Signal Map
 
@@ -94,16 +99,6 @@ No OBD/diagnostic connector. All buses are reached as socketcan on the CM3 dashb
 
 Physical fallback: the CAN1/CAN2/CAN3 choc strips in the cancan (the BMS/T-2CAN lives in the cancan, so CAN3 is tapped there too).
 
-## Clockspring Wiring (M5Dial to column IS3050G)
-
-| Clockspring pin | Signal | Notes |
-|-----------------|--------|-------|
-| 1 | GND | Common ground |
-| 2 | 5V | Powers IS3050G on column |
-| 3 | UART TX (ESP32 to IS3050G) | 3.3V logic, 500kbps |
-| 4 | UART RX (IS3050G to ESP32) | 3.3V logic, 500kbps |
-| 5-10 | Spare | Available for other signals |
-
 ## Pending Items
 
 - [ ] CM3 CAN HAT+ device-tree work (board booted, ssh'd in, hostname ev-dashboard; CAN dts still needed)
@@ -112,7 +107,7 @@ Physical fallback: the CAN1/CAN2/CAN3 choc strips in the cancan (the BMS/T-2CAN 
 - [ ] VSS pulse counter code (exists in another chat, needs integration)
 - [ ] Headlight pot ADC + CAN dimming broadcast
 - [ ] EPB sense-only GPIO task (no auto-engage — dropped as a safety call, driver uses the physical button)
-- [ ] NAT router hardware selection and flash
+- [ ] CM3 WiFi access point + NAT router setup
 - [ ] Remote telemetry: own mosquitto MQTT on the VPS + wss page (design only, nothing built; see HANDOFF.md)
 - [ ] Zombieverter oic CAN mappings (script: scripts/setup_can_mappings.sh)
 - [ ] Cruise control CAN IDs (currently 0xDEAD stubs)

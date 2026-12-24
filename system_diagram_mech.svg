@@ -155,7 +155,7 @@
 
 <rect x="425" y="488" width="160" height="52" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
 <text x="505" y="507" text-anchor="middle" font-size="12" font-weight="500" fill="#633806" dominant-baseline="central">BMW i3 battery pack</text>
-<text x="505" y="523" text-anchor="middle" font-size="10" fill="#854F0B" dominant-baseline="central">42 kWh · with BMS</text>
+<text x="505" y="523" text-anchor="middle" font-size="10" fill="#854F0B" dominant-baseline="central">52.5 kWh · with BMS</text>
 
 <!-- HV bidir: battery to OBC -->
 <line x1="505" y1="540" x2="505" y2="588" stroke="#BA7517" stroke-width="2" opacity="0.75" marker-start="url(#arr-e)" marker-end="url(#arr-s)"/>
