@@ -26,14 +26,17 @@ CAN3 ──┬──────────────┬──      (private 
 | M5Dial (shifter, center dash) | x | | |
 | Chassis ECU (ESP32-S3, with IMU) | x | | |
 | BMS (Lilygo T-2CAN) | x | | x |
-| BMW i3 CSCs (10 total) | 3 | | 7 |
+| BMW i3 CSCs (10 total) | 3 (CSC 0, 3, 4) | | 7 (CSC 1-7) |
 | ISA shunt | x | | |
 | ZombieVerter | x | x | |
 | Dilong charger | | x | |
 | CM3 dashboard (dual-CAN HAT+) | x | x | |
 
+CSC numbers are the ones PolyBMS shows. PolyBMS names its own interfaces: its CAN0 is the truck's CAN1,
+and its CAN1 is the truck's CAN3. IDs 3 and 4 are used on both buses.
+
 CM3 local I/O: Waveshare 12.3" DSI, headlight pot, VSS sensor, EPB sense (Grn/Red LEDs only),
-air suspension (on the CM3 HAT, 2 corners).
+rear camera (CVBS through a USB video capture adapter), air suspension (on the CM3 HAT, 2 corners).
 
 ## WiFi Network
 
@@ -55,7 +58,7 @@ Upstream WiFi ←→ CM3 (dashboard + AP + NAT router) ←→ Zombieverter web U
 | 3 | WiFi AP + NAT router | Radxa CM3 (same board as the dashboard) | ⏳ TBD |
 | 4 | Dashboard (bench/dev) | M5Stack Tab5 (ESP32-P4) | ⚠️ Superseded |
 | 5 | Dashboard (production) | Radxa CM3 + dual-CAN HAT+ + Waveshare 12.3" DSI | ⏳ In progress (CM3 booted, CAN dts pending) |
-| 6 | Reverse camera | TBD (CSI too short for 14ft run) | 🔮 Future |
+| 6 | Rear camera | CVBS camera into a USB video capture adapter on the CM3 (CSI too short for 14ft run) | ⏳ TBD |
 | 7 | EPB | RevUS controller drives caliper; CM3 senses Grn/Red only, no auto-cmd | ✅ Decided |
 | 8 | Chassis ECU | ESP32-S3 board (pawl, J1772 pilot, IMU), on CAN1 | ⏳ In progress |
 | 9 | Air suspension | CM3 HAT, 2 corners | ⏳ In progress |
