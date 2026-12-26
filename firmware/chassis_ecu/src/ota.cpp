@@ -5,6 +5,9 @@
 #if __has_include("secrets.h")
 #include "secrets.h"
 #endif
+#if __has_include(<secrets/secrets.h>)	/* $HOME/.config/secrets, overrides */
+#include <secrets/secrets.h>
+#endif
 
 #if defined(STA_SSID) && defined(STA_PASSWORD) && defined(OTA_PASSWORD)
 #include <WiFi.h>

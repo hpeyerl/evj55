@@ -17,6 +17,9 @@
 #if __has_include("secrets.h")
 #include "secrets.h"
 #endif
+#if __has_include(<secrets/secrets.h>)	/* $HOME/.config/secrets, overrides */
+#include <secrets/secrets.h>
+#endif
 
 #define CAN_ID_CPC_TX	0x357	// Zombie CPC: we send
 #define CAN_ID_CPC_RX	0x358	// Zombie CPC: 0x01 allow / 0x02 stop
